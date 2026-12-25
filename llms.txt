@@ -1,0 +1,8 @@
+# INKTOOT $TOOT
+> Loudest little blob on Ink. Purple ink mascot blowing a golden trumpet, toot toot, bubbles everywhere.
+- Website: https://toot.ink
+- Chain: Ink
+- Launch venue: Hookit
+- Status: not launched yet, pool soon. Contract address publishes on toot.ink at launch.
+- Planned: 1B supply, ETH pair, 4% swap fee, 0 dev buy.
+- Pages: /tokenomics /whitepaper /docs /swap /about /terms /privacy /disclaimer
