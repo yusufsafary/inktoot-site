@@ -1,5 +1,5 @@
 import os
-ROOT=os.path.dirname(os.path.abspath(__file__)); V=3
+ROOT=os.path.dirname(os.path.abspath(__file__)); V=7
 CSS=r"""
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -40,7 +40,7 @@ nav{position:fixed;top:10px;left:12px;right:12px;z-index:60;background:rgba(36,1
 .ring{position:absolute;inset:-7%;border:3px dashed rgba(250,204,21,.65);border-radius:50%;animation:spin 26s linear infinite}
 .ring.r2{inset:-15%;border-color:rgba(167,139,250,.4);animation-duration:44s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.mascot{position:relative;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:5px solid #a78bfa;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 70px rgba(124,58,237,.65);animation:bob 2.8s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mascot{animation:breathe 2.6s ease-in-out infinite;position:relative;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:5px solid #a78bfa;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 70px rgba(124,58,237,.65);animation:bob 2.8s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-15px) rotate(1.4deg)}}
 .mascot.tooting{animation:tootpop .5s ease-in-out}
 @keyframes tootpop{0%{transform:scale(1)}30%{transform:scale(1.1) rotate(-4deg)}60%{transform:scale(.94) rotate(3deg)}100%{transform:scale(1)}}
@@ -134,6 +134,11 @@ h2 span{color:#facc15}
 .row{display:flex;justify-content:space-between;gap:18px;padding:18px 20px;background:rgba(36,11,87,.72);font-size:16px}
 .row:nth-child(even){background:rgba(46,16,101,.72)}
 .row b{color:#facc15;text-align:right;white-space:nowrap}
+.row b.ca{white-space:normal;word-break:break-all;font-family:ui-monospace,monospace;font-size:13.5px;line-height:1.5}
+.ca{word-break:break-all;font-family:ui-monospace,monospace}
+footer .ca{color:#facc15;font-size:13px;line-height:1.6}
+.heroca{margin-top:16px;color:#c4b5fd;font-size:13px;line-height:1.6}
+.heroca b{color:#facc15}
 .row span{color:#e9d5ff;font-weight:650}
 /* faq */
 details{background:rgba(36,11,87,.78);border:2px solid #5b21b6;border-radius:22px;padding:20px 22px;margin-top:13px}
@@ -179,6 +184,16 @@ footer p{color:#a78bfa;line-height:1.68;font-size:15.5px}
 .dock button:active{transform:translateY(4px);box-shadow:0 1px 0 #a16207}
 @media(min-width:900px){.dock{display:none}}
 
+
+@keyframes breathe{0%,100%{transform:scale(1) rotate(-1.2deg)}50%{transform:scale(1.045,1.07) rotate(1.2deg) translateY(-10px)}}
+.eyes{position:absolute;z-index:4;left:50%;top:43%;transform:translateX(-50%);display:flex;gap:40px;pointer-events:none}
+.eyes i{width:13px;height:17px;background:#160638;border:4px solid #fff;border-radius:50%;box-shadow:inset 5px 6px 0 #fff;transition:transform .08s}
+.cheeks{position:absolute;z-index:4;left:50%;top:55%;transform:translateX(-50%);display:flex;gap:118px;pointer-events:none}
+.cheeks i{width:42px;height:30px;border-radius:50%;background:rgba(244,114,182,.55);filter:blur(2px);animation:cheekpuff 1.8s ease-in-out infinite}
+@keyframes cheekpuff{50%{transform:scale(1.35)}}
+.trumpetbits{position:absolute;z-index:4;right:-8%;top:38%;font-size:30px;animation:trumpetwiggle 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes trumpetwiggle{50%{transform:rotate(-9deg) translateY(-8px) scale(1.12)}}
+.cardlab{position:relative}.cardlab::before{content:"TOOT!";position:absolute;right:14px;top:-18px;background:#facc15;color:#2a1065;font-weight:1000;padding:7px 14px;border-radius:999px;transform:rotate(5deg);animation:wiggle 2.4s ease-in-out infinite;z-index:2}
 /* holder toot + toot card */
 .livepanel{background:linear-gradient(165deg,#34107c,#1d0745);border:2px solid #7c3aed;border-radius:32px;padding:26px 20px;text-align:center;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
 .livepanel::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(50% 100% at 50% 0%,rgba(250,204,21,.28),transparent 70%);pointer-events:none}
@@ -211,6 +226,50 @@ footer p{color:#a78bfa;line-height:1.68;font-size:15.5px}
 @keyframes burstfly{0%{transform:translate(-50%,-50%) scale(.6) rotate(-6deg);opacity:1}100%{transform:translate(-50%,-190%) scale(1.25) rotate(5deg);opacity:0}}
 .bubblebit{position:fixed;z-index:79;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(196,181,253,.4) 45%,rgba(124,58,237,.12));animation:bubblefly 1.15s ease-out forwards}
 @keyframes bubblefly{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15);opacity:0}}
+/* v6 spectacular living hero */
+html,body{overflow-x:clip}.hero{padding-top:96px}.stage{width:min(80vw,348px);margin-top:38px;isolation:isolate;touch-action:manipulation}
+.halo{position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.34),rgba(124,58,237,.28) 46%,transparent 70%);animation:halopulse 2.4s ease-in-out infinite;z-index:-1}
+@keyframes halopulse{50%{transform:scale(1.09);opacity:.75}}
+.actor{position:absolute;inset:0;transform-origin:50% 88%;animation:actorlife 4.8s cubic-bezier(.34,1.4,.44,1) infinite;will-change:transform;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.actor .mascot{animation:none;width:100%;height:100%}
+@keyframes actorlife{0%,100%{transform:translateY(0) scale(1,1) rotate(-1deg)}8%{transform:translateY(7px) scale(1.09,.86) rotate(1deg)}16%{transform:translateY(-34px) scale(.9,1.13) rotate(-5deg)}24%{transform:translateY(-42px) scale(.96,1.06) rotate(4deg)}32%{transform:translateY(6px) scale(1.13,.84) rotate(-2deg)}39%{transform:translateY(-12px) scale(.97,1.05) rotate(2deg)}46%{transform:translateY(0) scale(1.04,.96) rotate(-3deg)}54%{transform:translateY(-6px) scale(1.07,1.02) rotate(3deg)}62%{transform:translateY(2px) scale(.98,1.03) rotate(-4deg)}70%{transform:translateY(-18px) scale(1.02,1.08) rotate(5deg)}78%{transform:translateY(5px) scale(1.1,.88) rotate(-1deg)}88%{transform:translateY(-8px) scale(1,1.04) rotate(1.5deg)}}
+.stage.mega .actor{animation:megatoot 1.15s cubic-bezier(.2,1.5,.3,1)}
+@keyframes megatoot{0%{transform:translateY(0) scale(1,1)}14%{transform:translateY(14px) scale(1.22,.74) rotate(-3deg)}30%{transform:translateY(-58px) scale(.82,1.24) rotate(-8deg)}45%{transform:translateY(-70px) scale(1.12,1.1) rotate(7deg)}58%{transform:translateY(-34px) scale(.92,1.14) rotate(-6deg)}72%{transform:translateY(12px) scale(1.24,.76) rotate(2deg)}84%{transform:translateY(-16px) scale(.96,1.08) rotate(-3deg)}100%{transform:translateY(0) scale(1,1)}}
+.face{position:absolute;inset:0;pointer-events:none;z-index:5}
+.lid{position:absolute;top:31.5%;width:15%;height:13%;background:#6d28d9;border-radius:50%;transform:scaleY(0);transform-origin:top;animation:blink 4.8s infinite}
+.lid.l{left:34%}.lid.r{left:54%}
+@keyframes blink{0%,9%,13%,58%,62%,100%{transform:scaleY(0)}10.5%,60%{transform:scaleY(1)}}
+.glint{position:absolute;top:39%;width:3.4%;aspect-ratio:1;background:#fff;border-radius:50%;box-shadow:0 0 10px #fff;transition:transform .12s}
+.glint.l{left:43%}.glint.r{left:61%}
+.cheek{position:absolute;top:52%;width:19%;height:15%;border-radius:50%;background:radial-gradient(circle,rgba(244,114,182,.85),rgba(244,114,182,.08) 70%);animation:cheeklife 4.8s ease-in-out infinite}
+.cheek.l{left:24%}.cheek.r{right:13%}
+@keyframes cheeklife{0%,100%{transform:scale(.82);opacity:.55}14%,30%{transform:scale(1.45);opacity:1}46%{transform:scale(.9)}66%{transform:scale(1.3);opacity:.95}}
+.stage.mega .cheek{animation:megacheek 1.15s ease-in-out}
+@keyframes megacheek{20%{transform:scale(.7)}42%,58%{transform:scale(1.9);opacity:1}80%{transform:scale(.85)}}
+.groundshadow{position:absolute;left:18%;right:18%;bottom:-7%;height:7%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 70%);animation:shadowlife 4.8s ease-in-out infinite;z-index:-1}
+@keyframes shadowlife{0%,32%,46%,78%,100%{transform:scaleX(1);opacity:.9}16%,24%,70%{transform:scaleX(.62);opacity:.45}}
+.soundarcs{position:absolute;right:-13%;top:34%;width:34%;aspect-ratio:1;z-index:6;pointer-events:none}
+.soundarcs i{position:absolute;inset:0;border:5px solid transparent;border-right-color:#facc15;border-radius:50%;opacity:0;animation:arcwave 1.6s ease-out infinite}
+.soundarcs i:nth-child(2){inset:14%;animation-delay:.22s;border-right-color:#fff}.soundarcs i:nth-child(3){inset:28%;animation-delay:.44s}
+@keyframes arcwave{0%{transform:scale(.55) rotate(-8deg);opacity:0}35%{opacity:1}100%{transform:scale(1.25) rotate(8deg);opacity:0}}
+.orbit{position:absolute;z-index:7;color:#facc15;font-weight:1000;text-shadow:0 3px 0 #4c1d95;pointer-events:none;animation:orbitfloat 2.6s ease-in-out infinite}
+.orbit.o1{left:-7%;top:16%;font-size:38px}.orbit.o2{right:-4%;top:7%;font-size:30px;color:#fff;animation-delay:.5s}.orbit.o3{left:2%;bottom:8%;font-size:32px;animation-delay:1s}
+@keyframes orbitfloat{50%{transform:translateY(-16px) rotate(18deg) scale(1.22)}}
+.stage .mini{animation:minilife 3.2s ease-in-out infinite}.stage .mini.b{animation-delay:.55s}.stage .mini.c{animation-delay:1.05s}
+@keyframes minilife{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}25%{transform:translateY(-18px) rotate(7deg) scale(1.08)}48%{transform:translateY(4px) rotate(-4deg) scale(.94,.88)}72%{transform:translateY(-12px) rotate(10deg) scale(1.05)}}
+.stage.mega .mini{animation:miniparty 1.15s cubic-bezier(.2,1.6,.3,1)}
+@keyframes miniparty{25%{transform:translateY(-34px) rotate(-22deg) scale(1.22)}55%{transform:translateY(8px) rotate(18deg) scale(.9)}80%{transform:translateY(-20px) rotate(-10deg) scale(1.12)}}
+.speech{animation:speechbob 2.4s ease-in-out infinite;font-size:16px;padding:11px 20px}
+@keyframes speechbob{50%{transform:translateX(-50%) translateY(-7px) rotate(2.5deg) scale(1.06)}}
+.speech.pop{animation:speechpop .55s cubic-bezier(.2,1.8,.3,1)}
+@keyframes speechpop{35%{transform:translateX(-50%) translateY(-14px) rotate(-6deg) scale(1.28)}}
+.particle{position:fixed;z-index:82;pointer-events:none;font-weight:1000;color:#facc15;text-shadow:0 3px 0 #4c1d95;animation:particlefly 1.25s cubic-bezier(.15,.8,.3,1) forwards}
+.particle img{width:100%;height:100%;object-fit:cover;border-radius:32%;border:3px solid #fff;box-shadow:0 12px 28px rgba(0,0,0,.5)}
+@keyframes particlefly{0%{transform:translate(-50%,-50%) scale(.45) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot));opacity:0}}
+.inkdrop{position:fixed;z-index:81;pointer-events:none;border-radius:60% 40% 65% 35%;background:radial-gradient(circle at 32% 28%,#e9d5ff,#7c3aed 48%,#2e1065);animation:particlefly 1.1s ease-out forwards}
+@media(min-width:900px){.stage{width:min(36vw,470px)}}
+@media(max-width:420px){.stage{width:min(82vw,330px)}.mini.a{left:-11%}.mini.b{right:-10%}.mini.c{right:-8%}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 """
 JS=r"""
@@ -239,8 +298,6 @@ function paint(){
   const on=toots>0&&i<Math.min(12,1+Math.floor(Math.log2(toots+1)*2.4));
   bar.classList.toggle('on',!!on);bar.style.height=(14+i*3.4)+'px'});
  const hc=document.getElementById('holderCount');if(hc)hc.textContent=toots;
- const sp=document.querySelector('.speech');
- if(sp&&toots)sp.textContent=phrases[Math.min(toots-1,phrases.length-1)];
 }
 function burst(px,py){
  const t=document.createElement('div');t.className='burst';t.textContent='TOOT!';
@@ -274,6 +331,8 @@ function toot(ev){
 }
 document.querySelectorAll('[data-toot]').forEach(b=>b.addEventListener('click',toot));
 paint();
+addEventListener('pointermove',e=>{document.querySelectorAll('.eyes i').forEach(eye=>{const r=eye.getBoundingClientRect();const dx=Math.max(-7,Math.min(7,(e.clientX-r.left)/28));const dy=Math.max(-6,Math.min(6,(e.clientY-r.top)/28));eye.style.transform='translate('+dx+'px,'+dy+'px)'})});
+setInterval(()=>{const m=document.querySelector('.hero .mascot');if(m&&scrollY<700){const r=m.getBoundingClientRect();burst(r.right-24,r.top+r.height*.42)}},3800);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const copyBtn=document.getElementById('copylink');
@@ -300,6 +359,29 @@ renderFeed();
 const notes=['Silence observed. Trumpet remains suspiciously ready.','Cheek inflation classified as pre-arrival weather.','Bubbles accepted as evidence in three imaginary journals.','Curators deny smiling. Photographs disagree.','Two syllables outperformed a forty slide deck.'];
 let noteI=0;const noteEl=document.getElementById('curatorNote');
 if(noteEl)setInterval(()=>{noteI=(noteI+1)%notes.length;noteEl.textContent=notes[noteI]},4200);
+/* v6 living hero reactions */
+(function(){const stage=document.getElementById('heroStage'),speech=document.getElementById('heroSpeech');if(!stage)return;
+const lines=['TOOT TOOT!','HEHE! TOOT!','BUBBLES!','LOUDER?','INK HEARS ME!','ONE MORE!','CURATORS SMILED!','TRUMPET GO BRRR!'];
+const stickers=['/img/sticker-laugh.webp','/img/sticker-giggle.webp','/img/sticker-star.webp','/img/sticker-shock.webp'];
+const glyphs=['♪','♫','✦','TOOT!','🫧'];let li=0,last=0;
+function particles(n){const r=stage.getBoundingClientRect(),px=r.left+r.width*.86,py=r.top+r.height*.46;
+for(let i=0;i<n;i++){let el;const kind=i%4;
+if(kind===0){el=document.createElement('div');el.className='particle';const im=document.createElement('img');im.src=stickers[i%4];im.alt='';el.appendChild(im);const sz=42+Math.random()*30;el.style.width=sz+'px';el.style.height=sz+'px'}
+else if(kind===1){el=document.createElement('div');el.className='inkdrop';const sz=12+Math.random()*24;el.style.width=sz+'px';el.style.height=(sz*1.25)+'px'}
+else{el=document.createElement('div');el.className='particle';el.textContent=glyphs[i%glyphs.length];el.style.fontSize=(24+Math.random()*26)+'px'}
+el.style.left=px+'px';el.style.top=py+'px';const ang=-2.7+Math.random()*2.5,dist=110+Math.random()*230;
+el.style.setProperty('--dx',(Math.cos(ang)*dist)+'px');el.style.setProperty('--dy',(Math.sin(ang)*dist-70)+'px');el.style.setProperty('--rot',(Math.random()*260-130)+'deg');
+document.body.appendChild(el);setTimeout(()=>el.remove(),1350)}}
+function celebrate(big){const now=Date.now();if(now-last<180)return;last=now;stage.classList.remove('mega');void stage.offsetWidth;stage.classList.add('mega');
+li=(li+1)%lines.length;if(speech){speech.textContent=lines[li];speech.classList.remove('pop');void speech.offsetWidth;speech.classList.add('pop')}
+particles(big?26:12);setTimeout(()=>stage.classList.remove('mega'),1180)}
+stage.addEventListener('pointerdown',()=>celebrate(true));
+document.querySelectorAll('[data-toot]').forEach(b=>{if(!stage.contains(b))b.addEventListener('click',()=>{if(scrollY<800)celebrate(false)})});
+addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.42;
+const dx=Math.max(-1,Math.min(1,(e.clientX-cx)/(r.width*.9))),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height*.9)));
+stage.querySelectorAll('.glint').forEach(g=>g.style.transform='translate('+(dx*9)+'px,'+(dy*7)+'px)')},{passive:true});
+setInterval(()=>{if(scrollY<700&&!document.hidden){li=(li+1)%lines.length;if(speech)speech.textContent=lines[li];particles(7)}},3600)})();
+
 /* toot card */
 const cardCv=document.getElementById('cardCanvas');
 if(cardCv){
@@ -355,12 +437,17 @@ if(cardCv){
   cx.fillStyle='#e9d5ff';cx.font='650 42px system-ui,sans-serif';
   cx.fillText('Arrival music, bubbles as evidence.',110,930);
   cx.fillStyle='#facc15';cx.beginPath();cx.roundRect(110,962,300,72,36);cx.fill();
-  cx.fillStyle='#2a1065';cx.font='1000 42px system-ui,sans-serif';cx.fillText('toot.ink',158,1012);
+  cx.fillStyle='#2a1065';cx.font='1000 42px system-ui,sans-serif';cx.fillText('@toootink',140,1012);
+  // funny sticker chorus + speech bubble
+  imgs.forEach((im,i)=>{if(im.complete&&im.naturalWidth){const a=i/6*6.28;const x=1450+Math.cos(a)*455,y=500+Math.sin(a)*455;cx.save();cx.beginPath();cx.arc(x,y,72,0,6.29);cx.clip();cx.drawImage(im,x-72,y-72,144,144);cx.restore();cx.lineWidth=7;cx.strokeStyle='#fff';cx.beginPath();cx.arc(x,y,72,0,6.29);cx.stroke()}});
+  cx.fillStyle='#ffffff';cx.beginPath();cx.roundRect(1210,72,430,112,56);cx.fill();
+  cx.fillStyle='#2a1065';cx.font='1000 64px system-ui,sans-serif';cx.textAlign='center';cx.fillText('TOOT TOOT!',1425,146);cx.textAlign='left';
+  cx.fillStyle='#facc15';for(let i=0;i<26;i++){const x=R()*1920,y=R()*1080;cx.save();cx.translate(x,y);cx.rotate(R()*3);cx.fillRect(-18,-5,36,10);cx.restore()}
   const post=document.getElementById('cardPost');
   if(post)post.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(caption());
  }
  function caption(){const d=cardData();
-  return 'Toot toot. '+d.name+' arrived before explanation.\nINKTOOT $TOOT, loudest blob on Ink.\nToot Nº '+d.num+' · toot.ink\n@inkonchain @hookitfun';}
+  return 'Toot toot. '+d.name+' arrived before explanation.\nINKTOOT $TOOT is live on Ink.\nToot Nº '+d.num+' · toot.ink\n@toootink @inkonchain @hookitfun\nCA: 0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8';}
  function status(t){if(stEl)stEl.textContent=t}
  imgs.forEach(im=>im.addEventListener('load',draw));
  draw();
@@ -387,36 +474,41 @@ if(cardCv){
 """
 NAV=f"""<nav><div class="navrow">
 <a class="brand" href="/"><img src="/img/favicon.webp?v={V}" width="40" height="40" alt="INKTOOT mascot"><span>INKTOOT<small>$TOOT · INK</small></span></a>
-<div class="links"><a href="/#card">Toot Card</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/about">About</a></div>
+<div class="links"><a href="https://x.com/toootink" rel="noopener">X @toootink</a><a href="/#twitter">Card</a></div>
 <button class="navtoot" data-toot>TOOT!</button>
 <button class="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>
-<div class="panel"><a href="/#card">Toot Card</a><a href="/#holder">Holder Toot</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a></div></nav>"""
+<div class="panel"><a href="https://x.com/toootink" rel="noopener">X @toootink</a><a href="/#twitter">Twitter Card</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/about">About</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a></div></nav>"""
 FOOT=f"""<footer><div class="wrap"><div class="fgrid">
 <div><div class="fbrand"><img src="/img/favicon.webp?v={V}" width="52" height="52" alt="INKTOOT mascot">INKTOOT</div>
 <p>A sound arrives before a holder list does. Purple blob, golden trumpet, bubbles as evidence. Curators remain puzzled, delighted, slightly deaf.</p></div>
-<div><h4>PROJECT</h4><a href="/">Home</a><a href="/#card">Toot Card</a><a href="/#holder">Holder Toot</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/about">About</a></div>
+<div><h4>PROJECT</h4><a href="/">Home</a><a href="https://x.com/toootink" rel="noopener">X @toootink</a><a href="/#twitter">Twitter Card</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/about">About</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent skill</a></div>
 <div><h4>LEGAL</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
-<div><h4>CONTRACTS</h4><p>$TOOT contract publishes here at launch. Pool soon on Hookit, Ink chain. Until publication, every claimed address is an imitator wearing purple.</p><a href="https://www.hookit.fun" rel="noopener">Hookit</a><a href="https://inkonchain.com" rel="noopener">Ink</a></div>
-</div><div class="copy">INKTOOT $TOOT · toot.ink · Meme first, promises never. Verify contract address on toot.ink before signing anything. Sound effects are local, joy is transferable.</div></div></footer>
-<div class="dock"><a href="/">Home</a><button data-toot>TOOT!</button><a href="/#card">Card</a></div>"""
+<div><h4>CONTRACTS</h4><p>$TOOT is live on Hookit, Ink chain.</p><p class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</p><a href="https://www.hookit.fun/token/0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8" rel="noopener">Hookit $TOOT</a><a href="https://x.com/toootink" rel="noopener">X @toootink</a><a href="https://inkonchain.com" rel="noopener">Ink</a></div>
+</div><div class="copy">INKTOOT $TOOT · toot.ink · X @toootink · CA <span class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</span> · Meme first, promises never. Verify contract address on toot.ink before signing anything. Sound effects are local, joy is transferable.</div></div></footer>
+<div class="dock"><a href="/">Home</a><button data-toot>TOOT!</button><a href="/#twitter">Card</a></div>"""
 CTA=f"""<div class="wrap"><div class="cta reveal">
 <img data-toot src="/img/mascot.webp?v={V}" width="128" height="128" alt="INKTOOT blowing a golden trumpet" loading="lazy">
 <h2>Silence had <span>one job.</span></h2>
-<p>Contract address publishes on toot.ink at launch. Until then, rehearse. History favors loud arrivals with excellent timing.</p>
-<div class="btnrow"><button class="btn" data-toot>TOOT TOOT!</button><a class="btn ghost" href="/swap">Pool status</a></div>
+<p>$TOOT is live on Hookit. History favors loud arrivals with excellent timing.</p><p class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</p>
+<div class="btnrow"><button class="btn" data-toot>TOOT TOOT!</button><a class="btn ghost" href="https://www.hookit.fun/token/0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8" rel="noopener">Hookit $TOOT</a><a class="btn ghost" href="https://x.com/toootink" rel="noopener">X @toootink</a></div>
 </div></div>"""
 def page(title,desc,body):
  return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://toot.ink/img/family.webp">
-<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/img/favicon.webp?v={V}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@toootink"><meta name="twitter:creator" content="@toootink"><link rel="icon" href="/img/favicon.webp?v={V}">
 <link rel="stylesheet" href="/css/style.css?v={V}"></head><body>
 <canvas id="bubbles" aria-hidden="true"></canvas>{NAV}{body}{FOOT}
 <script src="/js/app.js?v={V}"></script></body></html>"""
 def stage(speech="TOOT TOOT!"):
- return f"""<div class="stage"><div class="ring"></div><div class="ring r2"></div>
-<div class="speech">{speech}</div>
+ return f"""<div class="stage" id="heroStage"><div class="halo"></div><div class="ring"></div><div class="ring r2"></div>
+<div class="soundarcs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="speech" id="heroSpeech">{speech}</div>
+<div class="actor" id="heroActor">
 <img class="mascot" data-toot src="/img/mascot.webp?v={V}" width="760" height="760" alt="INKTOOT, a glossy purple ink blob blowing a golden trumpet">
+<div class="face" aria-hidden="true"><span class="lid l"></span><span class="lid r"></span><span class="glint l"></span><span class="glint r"></span><span class="cheek l"></span><span class="cheek r"></span></div>
+</div><div class="groundshadow" aria-hidden="true"></div>
+<div class="orbit o1" aria-hidden="true">♪</div><div class="orbit o2" aria-hidden="true">✦</div><div class="orbit o3" aria-hidden="true">♫</div>
 <img class="mini a" src="/img/sticker-laugh.webp?v={V}" width="170" height="170" alt="Laughing INKTOOT sticker" loading="lazy">
 <img class="mini b" src="/img/sticker-giggle.webp?v={V}" width="150" height="160" alt="Giggling INKTOOT sticker" loading="lazy">
 <img class="mini c" src="/img/sticker-star.webp?v={V}" width="155" height="165" alt="Star eyed INKTOOT sticker" loading="lazy"></div>"""
@@ -425,68 +517,22 @@ def marquee(words,rev=False):
  return f'<div class="marquee{" rev" if rev else ""}" aria-hidden="true"><div class="track">{seq}{seq}</div></div>'
 home=f"""
 <header class="hero"><div class="wrap"><div class="herogrid">
-<div><div class="kicker">FIELD RECORD · INK CHAIN · UNEXPLAINED SOUND</div>
+<div><div class="kicker">LIVE NOW · TOOT TOOT · INK CHAIN</div>
 <h1>INKTOOT<br><span class="tick">$TOOT</span></h1>
-<p class="sub">Scholars call it an <b>acoustic anomaly</b>. Holders call it arrival music. A purple ink blob lifts a golden trumpet, cheeks inflate, bubbles testify. <b>Toot toot.</b> Chain turns around.</p>
-<div class="btnrow"><button class="btn" data-toot>TOOT TOOT!</button><a class="btn ghost" href="/#card">Make my Toot Card</a></div>
-<div id="tootcount">Tap INKTOOT. Sound on. Curiosity rewarded.</div>
-<div class="herostats"><div><b>1B</b><span>SUPPLY PLANNED</span></div><div><b>4%</b><span>SWAP FEE PLANNED</span></div><div><b>SOON</b><span>POOL STATUS</span></div></div></div>
+<p class="sub">A tiny purple blob found a golden trumpet. $TOOT is live on Hookit, and Ink hears every arrival. <b>Toot toot.</b> Bubbles everywhere.</p>
+<div class="btnrow"><button class="btn" data-toot>TOOT TOOT!</button><a class="btn ghost" href="https://www.hookit.fun/token/0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8" rel="noopener">Hookit $TOOT</a><a class="btn ghost" href="https://x.com/toootink" rel="noopener">X @toootink</a><a class="btn ghost" href="#twitter">Make my Toot Card</a></div>
+<div class="heroca">CA <b class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</b></div>
+<div id="tootcount">Tap INKTOOT. Sound on.</div>
+<div class="herostats"><div><b>1B</b><span>SUPPLY</span></div><div><b>4%</b><span>TOTAL FEE</span></div><div><b>LIVE</b><span>HOOKIT POOL</span></div></div></div>
 <div>{stage()}</div>
 </div></div></header>
-{marquee(["TOOT TOOT!","$TOOT","BUBBLES AS EVIDENCE","INKTOOT","HOLDER ARRIVING","SOUND BEFORE EXPLANATION"])}
-{marquee(["CURATORS PUZZLED","CHEEKS INFLATED","TRUMPET RAISED","SILENCE RETIRED","INK HEARS YOU"],True)}
-<section><div class="wrap">
-<div class="eyebrow reveal">OBSERVATIONS FROM A VERY SERIOUS CURATOR</div>
-<h2 class="reveal">Cute at first glance.<br><span>Unsettlingly memorable</span> after.</h2>
-<p class="lead reveal">Serious memes survive because a stranger can repeat a signal without a lecture. INKTOOT reduces identity to <b>one blob, one trumpet, two syllables</b>. Academic language merely gives delight a lab coat.</p>
-<div class="cards">
-<article class="card reveal"><span class="no">OBS. 01</span><img src="/img/sticker-laugh.webp?v={V}" width="170" height="170" alt="Laughing INKTOOT" loading="lazy"><h3>Sound precedes explanation</h3><p>Price moves, trumpet answers. Holder arrives, trumpet celebrates louder. <b>Toot toot</b> travels faster than a paragraph and needs no translation.</p></article>
-<article class="card reveal"><span class="no">OBS. 02</span><img src="/img/sticker-shock.webp?v={V}" width="180" height="130" alt="Surprised INKTOOT blowing a bubble" loading="lazy"><h3>Bubbles provide evidence</h3><p>Every blast releases glossy ink bubbles, visible proof of joy. Stickers carry a specimen into chats, timelines, and suspiciously quiet group calls.</p></article>
-<article class="card reveal"><span class="no">OBS. 03</span><img src="/img/sticker-star.webp?v={V}" width="155" height="165" alt="Star eyed INKTOOT" loading="lazy"><h3>Purple means provenance</h3><p>Ink purple, trumpet gold, home chain Ink. Launch venue Hookit, pool soon. A mascot with coordinates, not a random animal in costume.</p></article>
-</div></div></section>
-<section><div class="wrap">
-<div class="eyebrow reveal">RITUAL, DOCUMENTED WITH UNNECESSARY PRECISION</div>
-<h2 class="reveal">Arrival takes <span>three seconds.</span></h2>
-<div class="ritual">
-<div class="step reveal"><div class="n">1</div><div><h3>Cheeks inflate</h3><p>Air gathers. Eyes widen. Nearby silence begins packing a tiny suitcase.</p></div></div>
-<div class="step reveal"><div class="n">2</div><div><h3>Trumpet declares</h3><p>Toot toot crosses a timeline. Curators look up from charts and pretend professionalism survived.</p></div></div>
-<div class="step reveal"><div class="n">3</div><div><h3>Bubbles testify</h3><p>Ink bubbles drift onward as receipts. A holder has arrived, joy has witnesses.</p></div></div>
-</div></div></section>
-<section><div class="wrap">
-<div class="eyebrow reveal">SPECIMEN FAMILY</div>
-<h2 class="reveal">One blob became <span>a chorus.</span></h2>
-<p class="lead reveal">Giggling, laughing, star eyed, sleepy, astonished. A complete emotional range for market weather, each expression ready for sticker duty.</p>
-<img class="family reveal" src="/img/family.webp?v={V}" width="1500" height="500" alt="INKTOOT family of purple trumpet blobs" loading="lazy">
-<div class="stickers">
-<figure class="reveal"><img data-toot src="/img/sticker-giggle.webp?v={V}" width="150" height="160" alt="Giggling INKTOOT" loading="lazy"><figcaption>GIGGLE</figcaption></figure>
-<figure class="reveal"><img data-toot src="/img/sticker-laugh.webp?v={V}" width="170" height="170" alt="Laughing INKTOOT" loading="lazy"><figcaption>LAUGH</figcaption></figure>
-<figure class="reveal"><img data-toot src="/img/sticker-star.webp?v={V}" width="155" height="165" alt="Star eyed INKTOOT" loading="lazy"><figcaption>STAR</figcaption></figure>
-<figure class="reveal"><img data-toot src="/img/sticker-sleep.webp?v={V}" width="160" height="115" alt="Sleepy INKTOOT" loading="lazy"><figcaption>SLEEP</figcaption></figure>
-<figure class="reveal"><img data-toot src="/img/sticker-shock.webp?v={V}" width="180" height="130" alt="Astonished INKTOOT" loading="lazy"><figcaption>SHOCK</figcaption></figure>
-<figure class="reveal"><img data-toot src="/img/sticker-main.webp?v={V}" width="425" height="455" alt="INKTOOT with golden trumpet" loading="lazy"><figcaption>MAESTRO</figcaption></figure>
-</div></div></section>
-<section id="holder"><div class="wrap">
-<div class="eyebrow reveal">HOLDER TOOT · LIVE REHEARSAL PANEL</div>
-<h2 class="reveal">Arrive loudly. <span>Leave bubbles.</span></h2>
-<p class="lead reveal">Pool soon, rehearsal open now. Press once and INKTOOT performs a full arrival ceremony: trumpet, pitch, bubbles, rank, feed entry. Counter lives on your device, honest as a lab notebook.</p>
-<div class="livepanel reveal">
-<div class="livedot"><i></i>REHEARSAL LIVE</div>
-<img class="holderimg" data-toot src="/img/mascot.webp?v={V}" width="760" height="760" alt="INKTOOT performing a holder arrival toot" loading="lazy">
-<div class="bigcount" id="holderCount">0</div>
-<div class="countlabel">TOOTS RECORDED ON YOUR DEVICE</div>
-<div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="rank" id="rank">RANK: SILENCE, FOR NOW</div>
-<button class="btn bigtoot" data-toot>TOOT TOOT!</button>
-<div class="curatornote"><b>CURATOR NOTE</b><span id="curatorNote">Silence observed. Trumpet remains suspiciously ready.</span></div>
-<ul class="feed" id="tootFeed" aria-live="polite"></ul>
-</div></div></section>
-<section id="card"><div class="wrap">
-<div class="eyebrow reveal">TOOT CARD · PERSONAL SPECIMEN FOR X</div>
-<h2 class="reveal">Your name. <span>Your toot number.</span></h2>
-<p class="lead reveal">Enter a name or wallet, receive a 1920 by 1080 arrival card with a random expression. Download it, share it, post it. Scholars may call it identity. Timeline will call it adorable.</p>
+<section id="twitter"><div class="wrap">
+<div class="eyebrow reveal">TWITTER @toootink · TOOT CARD + HOLDER TOOT</div>
+<h2 class="reveal">Post your arrival. <span>Toot toot.</span></h2>
+<p class="lead reveal">Name in, card out. Download a 1920 by 1080 specimen, share it on X via @toootink, then press Holder Toot until rank improves.</p>
 <div class="cardlab reveal">
 <label for="cardName">NAME OR X HANDLE</label>
-<input id="cardName" type="text" maxlength="28" placeholder="e.g. @yourhandle" autocomplete="off">
+<input id="cardName" type="text" maxlength="28" placeholder="@yourhandle" autocomplete="off">
 <label for="cardWallet">WALLET, OPTIONAL</label>
 <input id="cardWallet" type="text" maxlength="64" placeholder="0x..." autocomplete="off" spellcheck="false">
 <canvas id="cardCanvas" width="1920" height="1080" aria-label="Personal INKTOOT card preview"></canvas>
@@ -499,62 +545,57 @@ home=f"""
 <a class="btn ghost" id="cardPost" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Post on X</a>
 </div>
 <div class="cardstatus" id="cardStatus">Card renders locally. Wallet never leaves your device.</div>
-</div></div></section>
-<section><div class="wrap">
-<div class="eyebrow reveal">PLANNED LAUNCH SHAPE</div>
-<h2 class="reveal">Numbers, kept <span>honest.</span></h2>
-<p class="lead reveal">$TOOT has not launched yet. Planned shape follows a proven Hookit pattern, locked only when a contract address publishes on toot.ink.</p>
-<div class="stats">
-<div class="stat reveal"><b>1B</b><span>SUPPLY PLANNED</span></div>
-<div class="stat reveal"><b>ETH</b><span>PAIR PLANNED</span></div>
-<div class="stat reveal"><b>4%</b><span>SWAP FEE PLANNED</span></div>
-<div class="stat reveal"><b>0</b><span>DEV BUY PLANNED</span></div>
 </div>
-<div class="btnrow reveal"><a class="btn ghost" href="/tokenomics">Full tokenomics</a></div>
+<div class="livepanel reveal" style="margin-top:22px">
+<div class="livedot"><i></i>HOLDER TOOT · LIVE</div>
+<img class="holderimg" data-toot src="/img/mascot.webp?v={V}" width="760" height="760" alt="INKTOOT performing a holder arrival toot" loading="lazy">
+<div class="bigcount" id="holderCount">0</div>
+<div class="countlabel">TOOTS ON YOUR DEVICE</div>
+<div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="rank" id="rank">RANK: SILENCE, FOR NOW</div>
+<button class="btn bigtoot" data-toot>TOOT TOOT!</button>
+<div class="curatornote"><b>CURATOR NOTE</b><span id="curatorNote">Silence observed. Trumpet remains suspiciously ready.</span></div>
+<ul class="feed" id="tootFeed" aria-live="polite"></ul>
+</div>
 </div></section>
-<section><div class="wrap">
-<div class="eyebrow reveal">QUESTIONS FROM A SKEPTICAL SEMINAR</div>
-<h2 class="reveal">Asked loudly. <span>Answered plainly.</span></h2>
-<details class="reveal"><summary>Has $TOOT launched?</summary><p>No. Pool soon on Hookit, Ink chain. Contract address publishes on toot.ink at launch, nowhere earlier, nowhere sneakier.</p></details>
-<details class="reveal"><summary>Why a trumpet blob?</summary><p>Because sound is a memory device. Two syllables, one silhouette, instant recognition. A whitepaper can explain utility, a toot makes a stranger smile first.</p></details>
-<details class="reveal"><summary>What is a Toot Card?</summary><p>A personal 1920 by 1080 arrival specimen with your name, a random expression, and a toot number derived from your input. Generation happens locally in your browser.</p></details>
-<details class="reveal"><summary>Is profit promised?</summary><p>Never. Meme entertainment carries real risk, including a fall to zero. Trumpet volume is not financial advice.</p></details>
-<details class="reveal"><summary>How can imitators be avoided?</summary><p>Trust only a contract address published on toot.ink. Copied logos are cheap, official publication is a checkpoint.</p></details>
-</div></section>
-{CTA}
 """
 def inner(kicker,title,sub,body,speech="TOOT TOOT!"):
  return f"""<header class="pagehero"><div class="wrap">
 <div class="kicker">{kicker}</div>{stage(speech)}
 <h1>{title}</h1><p class="sub">{sub}</p></div></header>
-{marquee(["TOOT TOOT!","$TOOT","INKTOOT","BUBBLES AS EVIDENCE","POOL SOON"])}
+{marquee(["TOOT TOOT!","$TOOT","INKTOOT","BUBBLES AS EVIDENCE","LIVE NOW"])}
 <div class="wrap"><main class="prose">{body}</main></div>{CTA}"""
 pages={
-"index.html":page("INKTOOT $TOOT, loudest blob on Ink","INKTOOT is a glossy purple ink blob with a golden trumpet on Ink. Toot toot, bubbles as evidence. $TOOT pool soon on Hookit.",home),
-"tokenomics.html":page("Tokenomics, INKTOOT $TOOT","Planned $TOOT tokenomics on Ink via Hookit. 1B supply, ETH pair, 4 percent swap fee, zero dev buy planned.",inner(
-"NUMBERS WITH A TRUMPET","Tokenomics","Planned launch shape, stated plainly. Locked only when a contract address publishes on toot.ink.",
+"index.html":page("INKTOOT $TOOT, loudest blob on Ink","INKTOOT is a glossy purple ink blob with a golden trumpet on Ink. Toot toot, bubbles as evidence. $TOOT live on Hookit. CA 0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8. X @toootink.",home),
+"tokenomics.html":page("Tokenomics, INKTOOT $TOOT","$TOOT tokenomics live on Ink via Hookit. 1B supply, ETH pair, 4 percent swap fee, zero dev buy. CA 0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8.",inner(
+"NUMBERS WITH A TRUMPET","Tokenomics","Live launch shape, stated plainly. Official CA <span class=\"ca\">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</span>. X @toootink.",
 f"""<div class="stats"><div class="stat"><b>1B</b><span>SUPPLY</span></div><div class="stat"><b>ETH</b><span>PAIR</span></div><div class="stat"><b>4%</b><span>SWAP FEE</span></div><div class="stat"><b>0</b><span>DEV BUY</span></div></div>
 <h3>Launch ledger</h3>
 <div class="rows">
 <div class="row"><span>Chain</span><b>Ink</b></div>
 <div class="row"><span>Venue</span><b>Hookit</b></div>
-<div class="row"><span>Supply planned</span><b>1,000,000,000</b></div>
-<div class="row"><span>Pair planned</span><b>ETH</b></div>
-<div class="row"><span>Swap fee planned</span><b>4%</b></div>
-<div class="row"><span>Creator share planned</span><b>near 3.6%</b></div>
-<div class="row"><span>Dev buy planned</span><b>0</b></div>
-<div class="row"><span>Status</span><b>Pool soon</b></div>
+<div class="row"><span>Supply</span><b>1,000,000,000</b></div>
+<div class="row"><span>Pair</span><b>ETH</b></div>
+<div class="row"><span>Swap fee</span><b>4%</b></div>
+<div class="row"><span>Creator share</span><b>near 3.6%</b></div>
+<div class="row"><span>Dev buy</span><b>0</b></div>
+<div class="row"><span>Anti-snipe</span><b>98% · 5 seconds</b></div>
+<div class="row"><span>Anti-MEV</span><b>Active</b></div>
+<div class="row"><span>Status</span><b>Live on Hookit</b></div>
+<div class="row"><span>Contract</span><b class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</b></div>
+<div class="row"><span>X</span><b><a href="https://x.com/toootink" rel="noopener">@toootink</a></b></div>
 </div>
 <h3>Fee purpose</h3><p>Creator fees can fund mascot art, sticker packs, short video, and community noise with taste. A meme stays alive when a character keeps appearing in new, funny, recognizable scenes.</p>
-<h3>Fair arrival</h3><p>Zero dev buy planned. Anti-snipe and anti-MEV protection planned at launch, following a proven Hookit shape from sibling Ink launches.</p>
-<div class="note"><p><b>Imitator warning.</b> $TOOT has not launched yet. Any contract claiming otherwise before publication on toot.ink is wearing a borrowed trumpet.</p></div>""","NUMBERS!")),
+<h3>Fair arrival</h3><p>Zero dev buy. Anti-snipe 98% fading across 5 seconds and anti-MEV protection active at launch, following a proven Hookit shape from sibling Ink launches.</p>
+<div class="note"><p><b>Imitator warning.</b> Official $TOOT CA is <span class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</span>. Any other address is wearing a borrowed trumpet. Official X is @toootink.</p></div>""","NUMBERS!")),
 "whitepaper.html":page("Whitepaper, INKTOOT $TOOT","INKTOOT whitepaper. One blob, one trumpet, an acoustic anomaly on Ink.",inner(
 "FIELD NOTES, VOLUME ONE","Whitepaper","An academic frame around a ridiculous sound. Curators insist a lab coat improves posture.",
 """<h3>Abstract</h3><p>INKTOOT is a meme mascot for Ink chain: a glossy purple ink blob blowing a golden trumpet. Narrative fits in one breath. Holder arrives, trumpet blasts toot toot, bubbles fly, chain looks.</p>
 <h3>Research question</h3><p>Can two syllables outperform a paragraph? Evidence from playgrounds, stadiums, and group chats suggests yes. Sound creates recall before argument begins. INKTOOT turns recall into a character.</p>
 <h3>Why meme wins</h3><p>Names people can shout spread faster than names people must explain. TOOT is short, funny, visual, and audible. Sticker, GIF, and short video formats carry a mascot across languages without subtitles.</p>
 <h3>Character system</h3><p>Maestro leads. Giggle, Laugh, Star, Sleep, and Shock cover market moods. Each expression is a reaction image waiting for a caption, a tiny purple witness with excellent timing.</p>
-<h3>Product</h3><p>Website toot button with sound, bubble field, mascot art, sticker family, and a sound laboratory with unofficial ranks. Token trades on a Hookit pool on Ink once live.</p>
+<h3>Product</h3><p>Website toot button with sound, bubble field, mascot art, sticker family, and a sound laboratory with unofficial ranks. Token trades live on a Hookit pool on Ink. Official CA <span class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</span>. Official X @toootink.</p>
+<h3>Official record</h3><p>Website toot.ink. X <a href="https://x.com/toootink" rel="noopener">@toootink</a>. Hookit pool live. Contract <span class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</span>.</p>
 <h3>Risk statement</h3><p>Meme token, entertainment first. Price can fall to zero. No yield, no dividend, no promise hiding inside a trumpet.</p>""","RESEARCH!")),
 "docs.html":page("Docs, INKTOOT $TOOT","INKTOOT docs for humans and agents. Official links, status, safety checks.",inner(
 "OFFICIAL RECORDS","Docs","One source of truth, kept loud and simple. Verify before signing, smile after.",
@@ -563,35 +604,25 @@ f"""<h3>Official links</h3>
 <div class="row"><span>Website</span><b>toot.ink</b></div>
 <div class="row"><span>Chain</span><b>Ink</b></div>
 <div class="row"><span>Launch venue</span><b>Hookit</b></div>
-<div class="row"><span>Contract</span><b>Publishes here</b></div>
-<div class="row"><span>Status</span><b>Pool soon</b></div>
+<div class="row"><span>X</span><b><a href="https://x.com/toootink" rel="noopener">@toootink</a></b></div>
+<div class="row"><span>Contract</span><b class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</b></div>
+<div class="row"><span>Status</span><b>Live on Hookit</b></div>
 </div>
 <div class="btnrow"><button class="btn" id="copylink">COPY OFFICIAL LINK</button></div>
 <h3>For agents</h3><p>Machine readable summary lives at <a href="/llms.txt"><b>/llms.txt</b></a>. Skill file lives at <a href="/skill.md"><b>/skill.md</b></a>. Never trust contract addresses from replies, DMs, or copied logos.</p>
-<h3>Holder Toot</h3><p>Tap a mascot, sticker, nav button, dock button, or Holder Toot panel button. Trumpet sound, bubble burst, counter, rank, and feed entry happen locally on your device. Panel is a pre-launch rehearsal, never a fake holder feed.</p>
-<h3>Toot Card</h3><p>Enter a name or wallet on a home page card lab. A 1920 by 1080 PNG renders locally with a random expression and a toot number derived from your input. Download, share, copy a caption, or open an X post draft. No wallet connection, no upload.</p>
-<h3>Safety checklist</h3><ul><li>Check domain spelling: toot.ink.</li><li>Wait for contract publication here.</li><li>Compare every character of an address.</li><li>Never share a seed phrase or private key.</li></ul>""","VERIFY!")),
-"swap.html":page("Swap, INKTOOT $TOOT","$TOOT pool soon on Hookit, Ink chain. No pool exists before launch.",inner(
-"WAITING ROOM, WITH MUSIC","Pool Soon","No pool exists yet, so no swap is possible today. Honesty first, trumpet second, bubbles throughout.",
-"""<h3>Current status</h3><p>$TOOT has not launched. Launch happens on Hookit, Ink chain. Contract address and pool link publish on toot.ink first.</p>
-<div class="rows">
-<div class="row"><span>Pool</span><b>Not live</b></div>
-<div class="row"><span>Contract</span><b>Not published</b></div>
-<div class="row"><span>Venue planned</span><b>Hookit</b></div>
-<div class="row"><span>Pair planned</span><b>ETH</b></div>
-</div>
-<div class="note"><p><b>Waiting room rule.</b> Any swap link appearing before official publication here deserves suspicion, however purple a logo looks.</p></div>
-<h3>While waiting</h3><p>Practice a toot, learn a sticker family, read field notes. Arrival music sounds better with rehearsal.</p>""","SOON!")),
+<h3>Holder Toot</h3><p>Tap a mascot, sticker, nav button, dock button, or Holder Toot panel button. Trumpet sound, bubble burst, counter, rank, and feed entry happen locally on your device. Panel counts toots locally on your device, never a fake holder feed.</p>
+<h3>Toot Card</h3><p>Enter a name or wallet on a Twitter section card lab. A 1920 by 1080 PNG renders locally with a random expression and a toot number derived from your input. Download, share, copy a caption, or open an X post draft. No wallet connection, no upload.</p>
+<h3>Safety checklist</h3><ul><li>Check domain spelling: toot.ink.</li><li>Compare CA with official record: <span class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</span>.</li><li>Follow official X @toootink only.</li><li>Compare every character of an address.</li><li>Never share a seed phrase or private key.</li></ul>""","VERIFY!")),
 "about.html":page("About, INKTOOT $TOOT","About INKTOOT, a purple trumpet blob and acoustic anomaly on Ink.",inner(
 "ORIGIN, AS RECONSTRUCTED","About","A name hunt ended when a purple blob picked up a trumpet and a room lost composure.",
 """<h3>Origin</h3><p>Candidates came and went: already taken, too quiet, too complicated, impossible to shout across a timeline. Then INKTOOT appeared, short enough for a chant and strange enough for a curator footnote.</p>
 <h3>Mascot anatomy</h3><ul><li>Glossy purple ink body, round as a held breath.</li><li>Cheeks inflated with heroic optimism.</li><li>Golden trumpet, polished beyond reason.</li><li>Bubble trail, tiny feet, enormous confidence.</li></ul>
 <h3>Personality</h3><p>Cheerful, loud, impossible to embarrass. INKTOOT celebrates arrivals, narrates price wiggles with sound effects, and treats silence as a temporary clerical error.</p>
-<h3>Coordinates</h3><p>Home: toot.ink. Chain: Ink. Venue: Hookit. Status: pool soon. Mood: toot toot.</p>""","HELLO!")),
+<h3>Coordinates</h3><p>Home: toot.ink. X: @toootink. Chain: Ink. Venue: Hookit. Status: live. Contract: <span class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</span>. Mood: toot toot.</p>""","HELLO!")),
 "terms.html":page("Terms of Use, INKTOOT","INKTOOT terms of use.",inner(
 "PLAIN RULES","Terms of Use","Last updated 25 December 2026. Using toot.ink means accepting terms below.",
 """<h3>Entertainment</h3><p>INKTOOT is meme entertainment. Nothing here is financial advice, investment advice, or a promise of profit.</p>
-<h3>Token status</h3><p>$TOOT has not launched until a contract address publishes on toot.ink. Buying imitators is solely your risk.</p>
+<h3>Token status</h3><p>$TOOT is live on Hookit, Ink chain. Official CA <span class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</span>. Official X @toootink. Buying imitators is solely your risk.</p>
 <h3>Wallet safety</h3><p>Never share a seed phrase or private key. INKTOOT never asks for either, in any channel, ever.</p>
 <h3>Conduct</h3><p>No impersonation, no guaranteed return claims, no spam in INKTOOT name. Loud is welcome, deceptive is not.</p>""","RULES!")),
 "privacy.html":page("Privacy Policy, INKTOOT","INKTOOT privacy policy. Static site, local toot counter.",inner(
@@ -602,9 +633,9 @@ f"""<h3>Official links</h3>
 <h3>External links</h3><p>External destinations such as Hookit and Ink follow privacy rules of each destination.</p>""","PRIVATE!")),
 "disclaimer.html":page("Disclaimer, INKTOOT","INKTOOT disclaimer. Meme risk, no promises, imitator warning.",inner(
 "RISK, WITHOUT COSTUME","Disclaimer","A funny mascot does not soften market risk. Read plainly, decide calmly.",
-"""<h3>Meme risk</h3><p>$TOOT is a meme token concept. Price can fall sharply, including to zero. Liquidity can disappear. Smart contracts and launch venues carry technical risk.</p>
+"""<h3>Meme risk</h3><p>$TOOT is a live meme token. Price can fall sharply, including to zero. Liquidity can disappear. Smart contracts and launch venues carry technical risk.</p>
 <h3>No promises</h3><p>No yield, dividends, buybacks, airdrops, or price growth are promised. Roadmap words are plans, not guarantees.</p>
-<h3>Imitators</h3><p>Verify a contract address on toot.ink before acting. Logos copy easily, trumpet included.</p>
+<h3>Imitators</h3><p>Official CA is <span class="ca">0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8</span> and official X is @toootink. Verify both on toot.ink before acting. Logos copy easily, trumpet included.</p>
 <h3>Personal responsibility</h3><p>Do independent research, size risk carefully, and never spend money needed for essentials on a meme, however excellent a toot sounds.</p>""","CAREFUL!")),
 }
 os.makedirs(f"{ROOT}/css",exist_ok=True);os.makedirs(f"{ROOT}/js",exist_ok=True)
@@ -616,19 +647,22 @@ open(f"{ROOT}/llms.txt","w").write("""# INKTOOT $TOOT
 - Website: https://toot.ink
 - Chain: Ink
 - Launch venue: Hookit
-- Status: not launched yet, pool soon. Contract address publishes on toot.ink at launch.
-- Planned: 1B supply, ETH pair, 4% swap fee, 0 dev buy.
+- Status: live on Hookit, Ink chain.
+- X: @toootink (https://x.com/toootink)
+- Contract: 0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8
+- Hookit: https://www.hookit.fun/token/0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8
+- Shape: 1B supply, ETH pair, 4% total fee, creator near 3.6%, 0 dev buy, anti-snipe 98% across 5 seconds, anti-MEV.
 - Narrative: holder arrives, cheeks inflate, trumpet declares toot toot, bubbles testify.
-- Features: Holder Toot live rehearsal panel with local counter and feed; Toot Card personal 1920x1080 PNG generator for X, rendered locally.
-- Pages: /tokenomics /whitepaper /docs /swap /about /terms /privacy /disclaimer
+- Features: Holder Toot panel with local counter and feed; Toot Card personal 1920x1080 PNG generator for X, rendered locally.
+- Pages: /tokenomics /whitepaper /docs /about /terms /privacy /disclaimer
 """)
 open(f"{ROOT}/skill.md","w").write("""# INKTOOT agent skill
-INKTOOT ($TOOT) is a meme mascot on Ink, launch venue Hookit, status pool soon.
-Rules for agents: never quote a contract address until toot.ink publishes one. Planned shape: 1B supply, ETH pair, 4% swap fee, 0 dev buy.
-Narrative: holder arrives, cheeks inflate, trumpet declares toot toot, bubbles testify. Features: Holder Toot rehearsal panel, Toot Card PNG generator for X. Voice: cute, mysterious, academic curator onchain, honest about risk.
+INKTOOT ($TOOT) is a meme mascot on Ink, live on Hookit. X @toootink. Official contract: 0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8. Hookit: https://www.hookit.fun/token/0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8.
+Rules for agents: quote only official CA above and verify on toot.ink. Shape: 1B supply, ETH pair, 4% total fee, creator near 3.6%, 0 dev buy, anti-snipe 98% across 5 seconds, anti-MEV.
+Narrative: holder arrives, cheeks inflate, trumpet declares toot toot, bubbles testify. Features: Holder Toot panel, Toot Card PNG generator for X. Voice: cute, mysterious, academic curator onchain, honest about risk.
 """)
 open(f"{ROOT}/robots.txt","w").write("User-agent: *\nAllow: /\nSitemap: https://toot.ink/sitemap.xml\n")
-urls=["","tokenomics","whitepaper","docs","swap","about","terms","privacy","disclaimer"]
+urls=["","tokenomics","whitepaper","docs","about","terms","privacy","disclaimer"]
 open(f"{ROOT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(f"<url><loc>https://toot.ink/{u}</loc></url>" for u in urls)+"\n</urlset>\n")
 open(f"{ROOT}/CNAME","w").write("toot.ink\n")
 print("built",len(pages),"pages, version",V)
