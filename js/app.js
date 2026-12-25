@@ -23,6 +23,7 @@ function paint(){
  document.querySelectorAll('.meter i').forEach((bar,i)=>{
   const on=toots>0&&i<Math.min(12,1+Math.floor(Math.log2(toots+1)*2.4));
   bar.classList.toggle('on',!!on);bar.style.height=(14+i*3.4)+'px'});
+ const hc=document.getElementById('holderCount');if(hc)hc.textContent=toots;
  const sp=document.querySelector('.speech');
  if(sp&&toots)sp.textContent=phrases[Math.min(toots-1,phrases.length-1)];
 }
@@ -39,11 +40,11 @@ function burst(px,py){
 }
 function toot(ev){
  toots++;localStorage.setItem('inktoot-toots',String(toots));paint();
- document.querySelectorAll('.mascot,.lab img,.cta img').forEach(m=>{
+ document.querySelectorAll('.mascot,.holderimg,.lab img,.cta img').forEach(m=>{
   m.classList.remove('tooting');void m.offsetWidth;m.classList.add('tooting')});
  let px=innerWidth/2,py=innerHeight/2;
  if(ev&&ev.clientX){px=ev.clientX;py=ev.clientY}
- burst(px,py);
+ burst(px,py);pushFeed();
  try{const AC=window.AudioContext||window.webkitAudioContext;
   const a=toot.ctx||(toot.ctx=new AC());if(a.state==='suspended')a.resume();
   const t=a.currentTime,base=494+Math.min(toots,24)*7;
@@ -65,3 +66,106 @@ if(copyBtn)copyBtn.addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText('https://toot.ink');copyBtn.textContent='COPIED: toot.ink'}
  catch(e){copyBtn.textContent='toot.ink'}
  setTimeout(()=>copyBtn.textContent='COPY OFFICIAL LINK',2200)});
+/* holder feed + curator notes */
+const feedEl=document.getElementById('tootFeed');
+let feed=[];try{feed=JSON.parse(localStorage.getItem('inktoot-feed')||'[]')}catch(e){feed=[]}
+function renderFeed(){
+ if(!feedEl)return;
+ if(!feed.length){feedEl.innerHTML='<li><span>Silence, awaiting first witness.</span><b>READY</b></li>';return}
+ feedEl.innerHTML=feed.slice(0,6).map(f=>'<li><span>'+f.phrase+' · '+f.time+'</span><b>TOOT Nº '+f.n+'</b></li>').join('');
+}
+function pushFeed(){
+ const time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ feed.unshift({n:toots,phrase:phrases[Math.min(toots-1,phrases.length-1)],time:time});
+ feed=feed.slice(0,12);
+ try{localStorage.setItem('inktoot-feed',JSON.stringify(feed))}catch(e){}
+ renderFeed();
+}
+renderFeed();
+const notes=['Silence observed. Trumpet remains suspiciously ready.','Cheek inflation classified as pre-arrival weather.','Bubbles accepted as evidence in three imaginary journals.','Curators deny smiling. Photographs disagree.','Two syllables outperformed a forty slide deck.'];
+let noteI=0;const noteEl=document.getElementById('curatorNote');
+if(noteEl)setInterval(()=>{noteI=(noteI+1)%notes.length;noteEl.textContent=notes[noteI]},4200);
+/* toot card */
+const cardCv=document.getElementById('cardCanvas');
+if(cardCv){
+ const cx=cardCv.getContext('2d');
+ const faces=[['MAESTRO','/img/sticker-main.webp'],['LAUGH','/img/sticker-laugh.webp'],['GIGGLE','/img/sticker-giggle.webp'],['STAR','/img/sticker-star.webp'],['SHOCK','/img/sticker-shock.webp'],['SLEEP','/img/sticker-sleep.webp']];
+ const imgs=faces.map(f=>{const im=new Image();im.src=f[1];return im});
+ let faceI=Math.floor(Math.random()*faces.length),seed=Math.random()*1e9;
+ const nameEl=document.getElementById('cardName'),walEl=document.getElementById('cardWallet'),stEl=document.getElementById('cardStatus');
+ function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+ function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+ function shortW(w){w=w.trim();return w.length>14?w.slice(0,6)+'...'+w.slice(-4):w}
+ function cardData(){
+  const name=(nameEl.value.trim()||'ANONYMOUS TOOTER').slice(0,28);
+  const wal=walEl.value.trim();
+  const num=String(1+hash((name+wal).toLowerCase())%9999).padStart(4,'0');
+  return {name:name,wal:wal,num:num};
+ }
+ function draw(){
+  const d=cardData(),R=rng(seed);
+  const g=cx.createLinearGradient(0,0,1920,1080);
+  g.addColorStop(0,'#3b1478');g.addColorStop(.55,'#240b57');g.addColorStop(1,'#150838');
+  cx.fillStyle=g;cx.fillRect(0,0,1920,1080);
+  const glow=cx.createRadialGradient(1450,480,60,1450,480,620);
+  glow.addColorStop(0,'rgba(167,139,250,.55)');glow.addColorStop(1,'rgba(167,139,250,0)');
+  cx.fillStyle=glow;cx.fillRect(0,0,1920,1080);
+  for(let i=0;i<70;i++){const x=R()*1920,y=R()*1080,r=4+R()*42;
+   const bg=cx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);
+   bg.addColorStop(0,'rgba(255,255,255,.85)');bg.addColorStop(.4,'rgba(196,181,253,.28)');bg.addColorStop(1,'rgba(124,58,237,.05)');
+   cx.fillStyle=bg;cx.beginPath();cx.arc(x,y,r,0,6.29);cx.fill()}
+  cx.strokeStyle='rgba(250,204,21,.8)';cx.lineWidth=5;cx.setLineDash([18,16]);
+  cx.beginPath();cx.arc(1450,500,400,0,6.29);cx.stroke();cx.setLineDash([]);
+  const im=imgs[faceI];
+  cx.save();cx.beginPath();cx.arc(1450,500,365,0,6.29);cx.clip();
+  if(im.complete&&im.naturalWidth)cx.drawImage(im,1085,135,730,730);
+  cx.restore();
+  cx.lineWidth=12;cx.strokeStyle='#a78bfa';cx.beginPath();cx.arc(1450,500,365,0,6.29);cx.stroke();
+  cx.textAlign='left';
+  cx.fillStyle='#facc15';cx.font='900 40px system-ui,sans-serif';
+  cx.fillText('FIELD RECORD · INK CHAIN',110,150);
+  cx.fillStyle='#ffffff';cx.font='1000 168px system-ui,sans-serif';
+  cx.fillText('INKTOOT',100,330);
+  cx.fillStyle='#facc15';cx.font='1000 120px system-ui,sans-serif';
+  cx.fillText('$TOOT',104,462);
+  cx.fillStyle='#ffffff';cx.font='900 64px system-ui,sans-serif';
+  let nm=d.name;while(cx.measureText(nm).width>880&&nm.length>4)nm=nm.slice(0,-1);
+  cx.fillText(nm,110,592);
+  if(d.wal){cx.fillStyle='#c4b5fd';cx.font='700 44px ui-monospace,monospace';cx.fillText(shortW(d.wal),110,664)}
+  cx.fillStyle='rgba(21,8,56,.8)';
+  cx.beginPath();cx.roundRect(110,724,760,118,59);cx.fill();
+  cx.strokeStyle='#facc15';cx.lineWidth=4;cx.stroke();
+  cx.fillStyle='#facc15';cx.font='1000 56px system-ui,sans-serif';
+  cx.fillText('TOOT Nº '+d.num+' · '+faces[faceI][0],160,800);
+  cx.fillStyle='#e9d5ff';cx.font='650 42px system-ui,sans-serif';
+  cx.fillText('Arrival music, bubbles as evidence.',110,930);
+  cx.fillStyle='#facc15';cx.beginPath();cx.roundRect(110,962,300,72,36);cx.fill();
+  cx.fillStyle='#2a1065';cx.font='1000 42px system-ui,sans-serif';cx.fillText('toot.ink',158,1012);
+  const post=document.getElementById('cardPost');
+  if(post)post.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(caption());
+ }
+ function caption(){const d=cardData();
+  return 'Toot toot. '+d.name+' arrived before explanation.\nINKTOOT $TOOT, loudest blob on Ink.\nToot Nº '+d.num+' · toot.ink\n@inkonchain @hookitfun';}
+ function status(t){if(stEl)stEl.textContent=t}
+ imgs.forEach(im=>im.addEventListener('load',draw));
+ draw();
+ [nameEl,walEl].forEach(el=>el.addEventListener('input',draw));
+ document.getElementById('cardGen').addEventListener('click',()=>{seed=Math.random()*1e9;draw();status('Card generated. Expression: '+faces[faceI][0]+'. Download or share it.');});
+ document.getElementById('cardShuffle').addEventListener('click',()=>{faceI=(faceI+1+Math.floor(Math.random()*(faces.length-1)))%faces.length;seed=Math.random()*1e9;draw();status('New face: '+faces[faceI][0]+'. Curators approve.');});
+ document.getElementById('cardDownload').addEventListener('click',()=>{
+  const a=document.createElement('a');a.download='inktoot-card-'+cardData().num+'.png';
+  a.href=cardCv.toDataURL('image/png');a.click();status('PNG downloaded, 1920 by 1080. Ready for X.');});
+ document.getElementById('cardCaption').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(caption());status('Caption copied. Attach your PNG on X.')}
+  catch(e){status(caption())}});
+ document.getElementById('cardShare').addEventListener('click',()=>{
+  cardCv.toBlob(async blob=>{
+   const file=new File([blob],'inktoot-card-'+cardData().num+'.png',{type:'image/png'});
+   try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:caption()});status('Shared. Bubbles everywhere.')}
+    else if(navigator.share){await navigator.share({text:caption(),url:'https://toot.ink'});status('Caption shared. Download PNG for image post.')}
+    else{const a=document.createElement('a');a.download=file.name;a.href=URL.createObjectURL(blob);a.click();status('Share unavailable here. PNG downloaded instead.')}
+   }catch(e){if(e.name!=='AbortError')status('Share cancelled or unavailable. Download PNG instead.')}
+  },'image/png');});
+}
+
