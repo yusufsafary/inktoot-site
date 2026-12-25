@@ -163,7 +163,7 @@ if(cardCv){
   cx.fillStyle='#e9d5ff';cx.font='650 42px system-ui,sans-serif';
   cx.fillText('Arrival music, bubbles as evidence.',110,930);
   cx.fillStyle='#facc15';cx.beginPath();cx.roundRect(110,962,300,72,36);cx.fill();
-  cx.fillStyle='#2a1065';cx.font='1000 42px system-ui,sans-serif';cx.fillText('toot.ink',158,1012);
+  cx.fillStyle='#2a1065';cx.font='1000 42px system-ui,sans-serif';cx.fillText('@toootink',140,1012);
   // funny sticker chorus + speech bubble
   imgs.forEach((im,i)=>{if(im.complete&&im.naturalWidth){const a=i/6*6.28;const x=1450+Math.cos(a)*455,y=500+Math.sin(a)*455;cx.save();cx.beginPath();cx.arc(x,y,72,0,6.29);cx.clip();cx.drawImage(im,x-72,y-72,144,144);cx.restore();cx.lineWidth=7;cx.strokeStyle='#fff';cx.beginPath();cx.arc(x,y,72,0,6.29);cx.stroke()}});
   cx.fillStyle='#ffffff';cx.beginPath();cx.roundRect(1210,72,430,112,56);cx.fill();
@@ -173,7 +173,7 @@ if(cardCv){
   if(post)post.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(caption());
  }
  function caption(){const d=cardData();
-  return 'Toot toot. '+d.name+' arrived before explanation.\nINKTOOT $TOOT, loudest blob on Ink.\nToot Nº '+d.num+' · toot.ink\n@inkonchain @hookitfun';}
+  return 'Toot toot. '+d.name+' arrived before explanation.\nINKTOOT $TOOT is live on Ink.\nToot Nº '+d.num+' · toot.ink\n@toootink @inkonchain @hookitfun\nCA: 0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8';}
  function status(t){if(stEl)stEl.textContent=t}
  imgs.forEach(im=>im.addEventListener('load',draw));
  draw();
