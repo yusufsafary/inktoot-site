@@ -59,6 +59,8 @@ function toot(ev){
 }
 document.querySelectorAll('[data-toot]').forEach(b=>b.addEventListener('click',toot));
 paint();
+addEventListener('pointermove',e=>{document.querySelectorAll('.eyes i').forEach(eye=>{const r=eye.getBoundingClientRect();const dx=Math.max(-7,Math.min(7,(e.clientX-r.left)/28));const dy=Math.max(-6,Math.min(6,(e.clientY-r.top)/28));eye.style.transform='translate('+dx+'px,'+dy+'px)'})});
+setInterval(()=>{const m=document.querySelector('.hero .mascot');if(m&&scrollY<700){const r=m.getBoundingClientRect();burst(r.right-24,r.top+r.height*.42)}},3800);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const copyBtn=document.getElementById('copylink');
@@ -141,6 +143,11 @@ if(cardCv){
   cx.fillText('Arrival music, bubbles as evidence.',110,930);
   cx.fillStyle='#facc15';cx.beginPath();cx.roundRect(110,962,300,72,36);cx.fill();
   cx.fillStyle='#2a1065';cx.font='1000 42px system-ui,sans-serif';cx.fillText('toot.ink',158,1012);
+  // funny sticker chorus + speech bubble
+  imgs.forEach((im,i)=>{if(im.complete&&im.naturalWidth){const a=i/6*6.28;const x=1450+Math.cos(a)*455,y=500+Math.sin(a)*455;cx.save();cx.beginPath();cx.arc(x,y,72,0,6.29);cx.clip();cx.drawImage(im,x-72,y-72,144,144);cx.restore();cx.lineWidth=7;cx.strokeStyle='#fff';cx.beginPath();cx.arc(x,y,72,0,6.29);cx.stroke()}});
+  cx.fillStyle='#ffffff';cx.beginPath();cx.roundRect(1210,72,430,112,56);cx.fill();
+  cx.fillStyle='#2a1065';cx.font='1000 64px system-ui,sans-serif';cx.textAlign='center';cx.fillText('TOOT TOOT!',1425,146);cx.textAlign='left';
+  cx.fillStyle='#facc15';for(let i=0;i<26;i++){const x=R()*1920,y=R()*1080;cx.save();cx.translate(x,y);cx.rotate(R()*3);cx.fillRect(-18,-5,36,10);cx.restore()}
   const post=document.getElementById('cardPost');
   if(post)post.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(caption());
  }
