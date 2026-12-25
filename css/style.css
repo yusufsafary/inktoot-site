@@ -132,6 +132,11 @@ h2 span{color:#facc15}
 .row{display:flex;justify-content:space-between;gap:18px;padding:18px 20px;background:rgba(36,11,87,.72);font-size:16px}
 .row:nth-child(even){background:rgba(46,16,101,.72)}
 .row b{color:#facc15;text-align:right;white-space:nowrap}
+.row b.ca{white-space:normal;word-break:break-all;font-family:ui-monospace,monospace;font-size:13.5px;line-height:1.5}
+.ca{word-break:break-all;font-family:ui-monospace,monospace}
+footer .ca{color:#facc15;font-size:13px;line-height:1.6}
+.heroca{margin-top:16px;color:#c4b5fd;font-size:13px;line-height:1.6}
+.heroca b{color:#facc15}
 .row span{color:#e9d5ff;font-weight:650}
 /* faq */
 details{background:rgba(36,11,87,.78);border:2px solid #5b21b6;border-radius:22px;padding:20px 22px;margin-top:13px}
