@@ -3,8 +3,11 @@
 - Website: https://toot.ink
 - Chain: Ink
 - Launch venue: Hookit
-- Status: not launched yet, pool soon. Contract address publishes on toot.ink at launch.
-- Planned: 1B supply, ETH pair, 4% total fee, creator near 3.6%, 0 dev buy, anti-snipe 98% across 5 seconds, anti-MEV.
+- Status: live on Hookit, Ink chain.
+- X: @toootink (https://x.com/toootink)
+- Contract: 0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8
+- Hookit: https://www.hookit.fun/token/0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8
+- Shape: 1B supply, ETH pair, 4% total fee, creator near 3.6%, 0 dev buy, anti-snipe 98% across 5 seconds, anti-MEV.
 - Narrative: holder arrives, cheeks inflate, trumpet declares toot toot, bubbles testify.
-- Features: Holder Toot live rehearsal panel with local counter and feed; Toot Card personal 1920x1080 PNG generator for X, rendered locally.
+- Features: Holder Toot panel with local counter and feed; Toot Card personal 1920x1080 PNG generator for X, rendered locally.
 - Pages: /tokenomics /whitepaper /docs /about /terms /privacy /disclaimer
