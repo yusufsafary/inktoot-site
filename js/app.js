@@ -24,8 +24,6 @@ function paint(){
   const on=toots>0&&i<Math.min(12,1+Math.floor(Math.log2(toots+1)*2.4));
   bar.classList.toggle('on',!!on);bar.style.height=(14+i*3.4)+'px'});
  const hc=document.getElementById('holderCount');if(hc)hc.textContent=toots;
- const sp=document.querySelector('.speech');
- if(sp&&toots)sp.textContent=phrases[Math.min(toots-1,phrases.length-1)];
 }
 function burst(px,py){
  const t=document.createElement('div');t.className='burst';t.textContent='TOOT!';
@@ -87,6 +85,29 @@ renderFeed();
 const notes=['Silence observed. Trumpet remains suspiciously ready.','Cheek inflation classified as pre-arrival weather.','Bubbles accepted as evidence in three imaginary journals.','Curators deny smiling. Photographs disagree.','Two syllables outperformed a forty slide deck.'];
 let noteI=0;const noteEl=document.getElementById('curatorNote');
 if(noteEl)setInterval(()=>{noteI=(noteI+1)%notes.length;noteEl.textContent=notes[noteI]},4200);
+/* v6 living hero reactions */
+(function(){const stage=document.getElementById('heroStage'),speech=document.getElementById('heroSpeech');if(!stage)return;
+const lines=['TOOT TOOT!','HEHE! TOOT!','BUBBLES!','LOUDER?','INK HEARS ME!','ONE MORE!','CURATORS SMILED!','TRUMPET GO BRRR!'];
+const stickers=['/img/sticker-laugh.webp','/img/sticker-giggle.webp','/img/sticker-star.webp','/img/sticker-shock.webp'];
+const glyphs=['♪','♫','✦','TOOT!','🫧'];let li=0,last=0;
+function particles(n){const r=stage.getBoundingClientRect(),px=r.left+r.width*.86,py=r.top+r.height*.46;
+for(let i=0;i<n;i++){let el;const kind=i%4;
+if(kind===0){el=document.createElement('div');el.className='particle';const im=document.createElement('img');im.src=stickers[i%4];im.alt='';el.appendChild(im);const sz=42+Math.random()*30;el.style.width=sz+'px';el.style.height=sz+'px'}
+else if(kind===1){el=document.createElement('div');el.className='inkdrop';const sz=12+Math.random()*24;el.style.width=sz+'px';el.style.height=(sz*1.25)+'px'}
+else{el=document.createElement('div');el.className='particle';el.textContent=glyphs[i%glyphs.length];el.style.fontSize=(24+Math.random()*26)+'px'}
+el.style.left=px+'px';el.style.top=py+'px';const ang=-2.7+Math.random()*2.5,dist=110+Math.random()*230;
+el.style.setProperty('--dx',(Math.cos(ang)*dist)+'px');el.style.setProperty('--dy',(Math.sin(ang)*dist-70)+'px');el.style.setProperty('--rot',(Math.random()*260-130)+'deg');
+document.body.appendChild(el);setTimeout(()=>el.remove(),1350)}}
+function celebrate(big){const now=Date.now();if(now-last<180)return;last=now;stage.classList.remove('mega');void stage.offsetWidth;stage.classList.add('mega');
+li=(li+1)%lines.length;if(speech){speech.textContent=lines[li];speech.classList.remove('pop');void speech.offsetWidth;speech.classList.add('pop')}
+particles(big?26:12);setTimeout(()=>stage.classList.remove('mega'),1180)}
+stage.addEventListener('pointerdown',()=>celebrate(true));
+document.querySelectorAll('[data-toot]').forEach(b=>{if(!stage.contains(b))b.addEventListener('click',()=>{if(scrollY<800)celebrate(false)})});
+addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.42;
+const dx=Math.max(-1,Math.min(1,(e.clientX-cx)/(r.width*.9))),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height*.9)));
+stage.querySelectorAll('.glint').forEach(g=>g.style.transform='translate('+(dx*9)+'px,'+(dy*7)+'px)')},{passive:true});
+setInterval(()=>{if(scrollY<700&&!document.hidden){li=(li+1)%lines.length;if(speech)speech.textContent=lines[li];particles(7)}},3600)})();
+
 /* toot card */
 const cardCv=document.getElementById('cardCanvas');
 if(cardCv){
