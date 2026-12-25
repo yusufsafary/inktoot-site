@@ -38,7 +38,7 @@ nav{position:fixed;top:10px;left:12px;right:12px;z-index:60;background:rgba(36,1
 .ring{position:absolute;inset:-7%;border:3px dashed rgba(250,204,21,.65);border-radius:50%;animation:spin 26s linear infinite}
 .ring.r2{inset:-15%;border-color:rgba(167,139,250,.4);animation-duration:44s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.mascot{position:relative;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:5px solid #a78bfa;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 70px rgba(124,58,237,.65);animation:bob 2.8s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mascot{animation:breathe 2.6s ease-in-out infinite;position:relative;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:5px solid #a78bfa;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 70px rgba(124,58,237,.65);animation:bob 2.8s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-15px) rotate(1.4deg)}}
 .mascot.tooting{animation:tootpop .5s ease-in-out}
 @keyframes tootpop{0%{transform:scale(1)}30%{transform:scale(1.1) rotate(-4deg)}60%{transform:scale(.94) rotate(3deg)}100%{transform:scale(1)}}
@@ -177,6 +177,16 @@ footer p{color:#a78bfa;line-height:1.68;font-size:15.5px}
 .dock button:active{transform:translateY(4px);box-shadow:0 1px 0 #a16207}
 @media(min-width:900px){.dock{display:none}}
 
+
+@keyframes breathe{0%,100%{transform:scale(1) rotate(-1.2deg)}50%{transform:scale(1.045,1.07) rotate(1.2deg) translateY(-10px)}}
+.eyes{position:absolute;z-index:4;left:50%;top:43%;transform:translateX(-50%);display:flex;gap:40px;pointer-events:none}
+.eyes i{width:13px;height:17px;background:#160638;border:4px solid #fff;border-radius:50%;box-shadow:inset 5px 6px 0 #fff;transition:transform .08s}
+.cheeks{position:absolute;z-index:4;left:50%;top:55%;transform:translateX(-50%);display:flex;gap:118px;pointer-events:none}
+.cheeks i{width:42px;height:30px;border-radius:50%;background:rgba(244,114,182,.55);filter:blur(2px);animation:cheekpuff 1.8s ease-in-out infinite}
+@keyframes cheekpuff{50%{transform:scale(1.35)}}
+.trumpetbits{position:absolute;z-index:4;right:-8%;top:38%;font-size:30px;animation:trumpetwiggle 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes trumpetwiggle{50%{transform:rotate(-9deg) translateY(-8px) scale(1.12)}}
+.cardlab{position:relative}.cardlab::before{content:"TOOT!";position:absolute;right:14px;top:-18px;background:#facc15;color:#2a1065;font-weight:1000;padding:7px 14px;border-radius:999px;transform:rotate(5deg);animation:wiggle 2.4s ease-in-out infinite;z-index:2}
 /* holder toot + toot card */
 .livepanel{background:linear-gradient(165deg,#34107c,#1d0745);border:2px solid #7c3aed;border-radius:32px;padding:26px 20px;text-align:center;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
 .livepanel::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(50% 100% at 50% 0%,rgba(250,204,21,.28),transparent 70%);pointer-events:none}
