@@ -4,7 +4,7 @@
 - Chain: Ink
 - Launch venue: Hookit
 - Status: not launched yet, pool soon. Contract address publishes on toot.ink at launch.
-- Planned: 1B supply, ETH pair, 4% swap fee, 0 dev buy.
+- Planned: 1B supply, ETH pair, 4% total fee, creator near 3.6%, 0 dev buy, anti-snipe 98% across 5 seconds, anti-MEV.
 - Narrative: holder arrives, cheeks inflate, trumpet declares toot toot, bubbles testify.
 - Features: Holder Toot live rehearsal panel with local counter and feed; Toot Card personal 1920x1080 PNG generator for X, rendered locally.
-- Pages: /tokenomics /whitepaper /docs /swap /about /terms /privacy /disclaimer
+- Pages: /tokenomics /whitepaper /docs /about /terms /privacy /disclaimer
