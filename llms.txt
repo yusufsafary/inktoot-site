@@ -3,6 +3,7 @@ Curated launchpad on Ink. Only products TOOT approves.
 Site: https://toot.ink
 Submit: https://toot.ink/submit (free, manual review daily 12:00 UTC)
 Discover: https://toot.ink/discover (live Hookit feed)
+Whitelist: https://toot.ink/#wl (submit Ink wallet, one wallet one spot)
 Launch fee on approval: 0.001 ETH flat. Launch venue: Hookit on Ink.
 Categories: AI Agent, Privacy, DeFi, NFT, Game, Meme.
 New TOOT token: soon, no contract published yet.
