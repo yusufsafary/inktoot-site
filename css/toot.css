@@ -333,3 +333,11 @@ section{padding:38px 0 10px}
  .pick{grid-template-columns:46px minmax(0,1fr) auto;gap:12px;padding:14px 6px}
  .pick h3,.pick p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+.launchline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:20px;font-size:14.5px}
+.launchline b{background:var(--ink);color:#fff;padding:9px 15px;border-radius:999px;letter-spacing:.01em}
+.launchline span{color:var(--mut);font-weight:700}
+@media(max-width:640px){.launchline{justify-content:center;text-align:center}.rail .count .dim{font-size:12px}}
+
+.rail .count{white-space:nowrap}
+@media(max-width:640px){.rail-in{padding:0 16px;gap:10px}.rail .count{gap:8px}}
