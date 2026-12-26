@@ -390,3 +390,77 @@ nav{height:74px}
  .buy{padding:9px 13px}
 }
 [hidden]{display:none!important}
+
+/* ===== v8 super rapih audit ===== */
+html{-webkit-text-size-adjust:100%}
+body{letter-spacing:-.006em;text-rendering:optimizeLegibility}
+section{scroll-margin-top:96px}
+.rv{transform:translateY(14px);transition-duration:.6s}
+.sched small{font-family:"Space Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sched b{white-space:nowrap}
+@media(max-width:640px){
+ .rail-in{height:38px;padding:0 16px}
+ .rail{font-size:12px}.rail .count .mono{font-size:13px}
+ nav{height:62px}
+ .logo{gap:9px;font-size:16px}.logo img{width:36px;height:36px}
+ .logo small{font-size:8.5px;letter-spacing:.24em;margin-top:2px}
+ .btn-nav{padding:11px 17px;font-size:13px}
+ .hero{padding:24px 0 4px;gap:24px}
+ .chip{font-size:10.5px;letter-spacing:.14em;padding:8px 13px}
+ h1{font-size:44px;line-height:1.02;letter-spacing:-.032em;margin:18px 0 14px}
+ .lede{font-size:16px;line-height:1.58}
+ .sched{gap:8px;margin-top:20px}
+ .sched div{padding:13px 11px;border-radius:16px;min-width:0}
+ .sched span{font-size:8.5px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sched b{font-size:15px;margin:5px 0 3px}
+ .sched small{font-size:10.5px}
+ .cta{margin-top:22px;gap:14px}
+ .btn-hero{padding:17px 20px;font-size:16px}
+ .explore{align-self:center;padding:4px 2px 5px;font-size:15px}
+ .trust{margin-top:22px;gap:9px;font-size:13px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:20px;padding-top:0;border-top:0}
+ .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+ .stat b{font-size:19px!important}
+ .stat span{font-size:9.5px!important;letter-spacing:.09em;line-height:1.35;display:block;margin-top:3px}
+ .stage{min-height:404px;border-radius:24px}
+ .stage-top{padding:17px 17px 0}
+ .toot{width:min(238px,64%);top:44%}
+ .stamp{bottom:92px;right:15px}
+ section{padding:30px 0 4px}
+ .sec-head{margin-bottom:15px}
+ h2{font-size:25px}
+ .eyebrow{font-size:10.5px;letter-spacing:.2em;margin-bottom:6px}
+ .cats{gap:8px;margin-bottom:12px;padding:2px 2px 8px;scroll-snap-type:x proximity}
+ .cat{padding:9px 15px;font-size:13px;scroll-snap-align:start}
+ .qcard{padding:19px;border-radius:20px}
+ .wl-card{padding:20px;border-radius:22px;gap:18px}
+ .wl-copy{gap:6px}.wl-copy img{width:118px}
+ .wl-copy h3{font-size:25px}
+ .wl-copy p{font-size:15px;line-height:1.58}
+ .wl-stats{gap:28px;margin-top:18px}
+ .wl-form{padding:19px;border-radius:18px}
+ input,select,textarea{font-size:16px!important}
+ .wl-form input,.formcard input,.formcard select,.formcard textarea{padding:14px 15px;border-radius:13px}
+ .disc-tools{gap:10px}
+ .disc-tools input{padding:13px 17px}
+ .pick{padding:13px 4px;gap:11px}
+ .pick .tile{width:44px;height:44px}
+ .steps{border-radius:20px;margin:24px 0 10px}
+ .step{padding:20px}
+ .pagehead{padding:30px 0 18px}
+ .ph1{font-size:40px}
+ .formcard,.doc{padding:22px 19px;border-radius:22px}
+ .submit-side{border-radius:22px;padding:22px}
+ footer{margin-top:44px;padding:42px 0 122px}
+ .foot{gap:24px}
+ .bottomnav{left:12px;right:12px;padding:5px;border-radius:20px}
+ .bottomnav a{height:50px;border-radius:15px}
+ body{padding-bottom:2px}
+}
+@media(max-width:380px){
+ h1{font-size:41px}
+ .sched b{font-size:14px}
+ .btn-nav{padding:10px 14px}
+ .logo small{display:none}
+}
+@media(min-width:641px){h1{font-size:80px}.hero{gap:48px;padding-top:40px}.lede{font-size:18.5px}}
