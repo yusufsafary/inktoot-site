@@ -33,7 +33,7 @@ if(cats&&list){CATS.forEach((c,i)=>{const b=document.createElement("button");b.c
  function renderPicks(c){list.innerHTML=PICKS.filter(p=>c==="All"||p.c===c).map(p=>`
  <a class="pick" href="${p.url}" target="_blank" rel="noopener"><div class="tile" style="background:${p.bg}">${p.n[0]}</div>
  <div><h3>${p.n} <span class="stamp-inline">TOOT APPROVED</span></h3><p>${p.t} · ${p.c} · ${p.d}</p></div>
- <div class="score"><b>${p.s}</b><span>Score</span></div>
+ <div class="score-ring" style="--p:${p.s}"><b>${p.s}</b></div>
  <span class="status ${p.live?"live":""}">${p.st}</span><span class="arrow">→</span></a>`).join("")
  ||'<p class="empty">No picks in this category yet. Yours could be first.</p>'}
  renderPicks("All")}
@@ -83,3 +83,8 @@ if(stage&&toot)toot.addEventListener("click",()=>{
   o.type="triangle";o.frequency.setValueAtTime(620,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+.16);
   g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.34);
   o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.36)}catch(e){}});
+
+/* v2 reveal + stage tilt */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll("section,.steps,.qcard,.doc,.formcard,.submit-side").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+if(stage&&matchMedia("(pointer:fine)").matches){stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.transform=`perspective(1100px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});stage.addEventListener("pointerleave",()=>stage.style.transform="")}
