@@ -1,9 +1,9 @@
 const API="https://toot-api.houseartbase.workers.dev";
 const FEED="https://agentmarket-api.houseartbase.workers.dev/api/discover";
-/* countdown to next 12:00 UTC */
-function nextWindow(){const n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),12,0,0));if(t<=n)t.setUTCDate(t.getUTCDate()+1);return t}
-const target=nextWindow(),fmt=s=>[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
-setInterval(()=>{const s=Math.max(0,(target-Date.now())/1000);["railCd","stageCd"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=fmt(s)})},1000);
+/* $TOOT launch 26 Dec 2026 12:00 UTC; curation daily 16:00 UTC */
+const target=Date.UTC(2026,11,26,12,0,0),fmt=s=>[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
+function tickCd(){const s=(target-Date.now())/1000;["railCd","stageCd"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=s>0?fmt(s):"LIVE"});const l=document.getElementById("stageCdLab");if(l&&s<=0)l.textContent="Launched"}
+tickCd();setInterval(tickCd,1000);
 /* wallet */
 let wallet=localStorage.getItem("toot-wallet")||"";
 const wb=document.getElementById("walletBtn");
@@ -25,9 +25,9 @@ async function loadState(){try{const r=await fetch(API+"/state");const d=await r
  const q=document.getElementById("queueList");if(!q)return;
  const cards=d.queue.slice(0,3).map((p,i)=>`<article class="qcard"><div class="q-top"><div class="tile" style="background:linear-gradient(135deg,#7132f5,#9d6bff)">${esc0(p.name[0]||"?")}</div><div><h3>${esc0(p.name)}${p.ticker?' <span class="qtick">$'+esc0(p.ticker)+'</span>':''}</h3><p>${esc0(p.category)} · Submitted ${ago(p.createdAt)}</p></div><span class="pill">${esc0(p.status.replace("-"," "))}</span></div>
  <div class="q-meta"><div><div class="lab">Submission</div><div class="mono">${esc0(p.id)}</div></div><div class="score"><div class="lab">Launch fee on approval</div><b>0.001 ETH</b></div></div>
- <div class="q-foot"><span>Manual review daily 12:00 UTC</span>${p.website?`<a href="${esc0(p.website)}" target="_blank" rel="noopener">Website →</a>`:'<span>No website yet</span>'}</div></article>`);
+ <div class="q-foot"><span>Manual review daily 16:00 UTC</span>${p.website?`<a href="${esc0(p.website)}" target="_blank" rel="noopener">Website →</a>`:'<span>No website yet</span>'}</div></article>`);
  while(cards.length<3){const n=cards.length+1;cards.push(`<article class="qcard live-card"><div class="q-top"><div class="tile" style="background:linear-gradient(135deg,#0da678,#2ee6a8)">0${n}</div><div><h3>Launch slot open</h3><p>Waiting for a real product</p></div><span class="pill live">Open</span></div>
- <div class="q-meta"><div><div class="lab">Curation window</div><div class="mono">Daily 12:00 UTC</div></div><div class="score"><div class="lab">Launch fee</div><b>0.001 ETH</b></div></div>
+ <div class="q-meta"><div><div class="lab">Curation window</div><div class="mono">Daily 16:00 UTC</div></div><div class="score"><div class="lab">Launch fee</div><b>0.001 ETH</b></div></div>
  <div class="q-foot"><span>${d.count} total submissions so far</span><a href="/submit">Claim slot →</a></div></article>`)}
  q.innerHTML=cards.join("");
  const n=document.getElementById("queueNote");if(n)n.textContent="Queue reads live from TOOT backend · "+d.count+" submissions · "+d.inReview+" in review · Updated "+new Date().toLocaleTimeString();
@@ -90,7 +90,7 @@ if(form)form.onsubmit=async e=>{e.preventDefault();const btn=document.getElement
  const data=Object.fromEntries(new FormData(form).entries());
  try{const r=await fetch(API+"/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
   const d=await r.json();
-  if(d.ok){btn.textContent="Submitted · TOOT is reviewing ✓";localStorage.setItem("toot-sub",d.id);msg.innerHTML="Submission <b>"+d.id+"</b> received · "+d.count+" in queue. Manual review daily at 12:00 UTC. <a href=\""+API+"/status?id="+d.id+"\" target=_blank rel=noopener>Check status</a>";form.reset();paintWallet();loadState()}
+  if(d.ok){btn.textContent="Submitted · TOOT is reviewing ✓";localStorage.setItem("toot-sub",d.id);msg.innerHTML="Submission <b>"+d.id+"</b> received · "+d.count+" in queue. Manual review daily at 16:00 UTC. <a href=\""+API+"/status?id="+d.id+"\" target=_blank rel=noopener>Check status</a>";form.reset();paintWallet();loadState()}
   else{btn.disabled=false;btn.textContent="Send for curation →";msg.textContent=d.error||"Submission failed. Check fields and retry."}
  }catch(err){btn.disabled=false;btn.textContent="Send for curation →";msg.textContent="Network hiccup. Retry in a moment."}};
 /* tap TOOT */
