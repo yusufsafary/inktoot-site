@@ -111,3 +111,55 @@ rvEls.forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%3)*70+
 function rvCheck(){rvEls.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.94)el.classList.add("in")})}
 addEventListener("scroll",rvCheck,{passive:true});addEventListener("load",rvCheck);setTimeout(rvCheck,350);rvCheck();
 if(stage&&matchMedia("(pointer:fine)").matches){stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.transform=`perspective(1100px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});stage.addEventListener("pointerleave",()=>stage.style.transform="")}
+
+/* ===== v7 interactive ===== */
+(function(){
+ const pad=n=>String(n).padStart(2,"0");
+ function nextUtc(h){const n=new Date(),t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),h,0,0);return t>n.getTime()?t:t+864e5}
+ function cd(ms){const s=Math.max(0,Math.floor(ms/1e3));return pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(s%60)}
+ function sched(){const cur=document.getElementById("schedCur"),lau=document.getElementById("schedLaunch"),prog=document.getElementById("launchProg");
+  if(cur)cur.textContent="Next window in "+cd(nextUtc(16)-Date.now());
+  const left=target-Date.now();
+  if(lau)lau.textContent=left>0?"Tonight · in "+cd(left):"Live now";
+  if(prog)prog.style.width=(left>0?Math.min(100,Math.max(2,100-left/864e5*100)):100)+"%"}
+ sched();setInterval(sched,1000);
+ /* dock active */
+ const path=location.pathname;
+ document.querySelectorAll(".bottomnav a").forEach(a=>{const h=a.getAttribute("href");
+  if((path==="/"&&h==="/")||(path.includes("submit")&&h==="/submit")||(path.includes("discover")&&h==="/discover")||(location.hash==="#wl"&&h==="/#wl"))a.classList.add("active")});
+ /* queue category filter */
+ const qc=document.getElementById("qcats");
+ if(qc){["All","AI Agent","Privacy","DeFi","NFT","Game","Meme"].forEach((c,i)=>{const b=document.createElement("button");b.className="cat"+(i?"":" on");b.textContent=c;
+  b.onclick=()=>{qc.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+   document.querySelectorAll("#queueList .qcard").forEach(card=>{card.style.display=(c==="All"||card.textContent.includes(c))?"":"none"})};qc.appendChild(b)})}
+ /* WL spot card + copy */
+ const msg=document.getElementById("wlMsg"),card=document.getElementById("spotCard");
+ function paintSpot(){if(!msg||!card)return;const m=msg.textContent.match(/#(\d+)/);
+  if(m){card.hidden=false;document.getElementById("spotNo").textContent="Spot #"+m[1]+" saved";
+   const w=(document.getElementById("wlWallet")||{}).value||localStorage.getItem("toot-wl")||"";
+   document.getElementById("spotWallet").textContent=w?w.slice(0,6)+"…"+w.slice(-4):""}}
+ if(msg)new MutationObserver(paintSpot).observe(msg,{childList:true,subtree:true,characterData:true});paintSpot();
+ const cp=document.getElementById("wlCopy");
+ if(cp)cp.onclick=()=>{navigator.clipboard.writeText("https://toot.ink/#wl");cp.textContent="Link copied ✓";setTimeout(()=>cp.textContent="Copy WL link",1400)};
+ /* submit checklist + counter */
+ const form2=document.getElementById("submitForm");
+ if(form2){const desc=form2.querySelector("[name=description]"),cnt=document.getElementById("descCount");
+  function check(){const d=Object.fromEntries(new FormData(form2).entries());
+   document.querySelectorAll("#checklist span").forEach(s=>{const k=s.dataset.k;
+    const ok=k==="description"?(d.description||"").trim().length>=20:k==="wallet"?/^0x[0-9a-fA-F]{40}$/.test((d.wallet||"").trim()):k==="website"?/^https?:\/\/.+/.test((d.website||"").trim()):!!(d[k]||"").trim();
+    s.classList.toggle("done",ok);s.textContent=(ok?"✓ ":"")+s.textContent.replace(/^✓ /,"")});
+   if(cnt&&desc)cnt.textContent=desc.value.length+" / 600"}
+  form2.addEventListener("input",check);check()}
+ /* discover watchlist stars + rank */
+ const dl=document.getElementById("dlist");
+ if(dl){let watch=[];try{watch=JSON.parse(localStorage.getItem("toot-watch")||"[]")}catch(e){}
+  function stars(){dl.querySelectorAll(".pick").forEach((row,i)=>{if(row.querySelector(".star"))return;
+   const ca=(row.querySelector(".copyca")||{}).dataset?.ca;if(!ca)return;
+   const rank=document.createElement("span");rank.className="rankno";rank.textContent="#"+(i+1);
+   const tile=row.querySelector(".tile");if(tile)tile.before(rank);
+   const st=document.createElement("button");st.className="star"+(watch.includes(ca)?" on":"");st.textContent="★";st.title="Watchlist";
+   st.onclick=e=>{e.stopPropagation();watch=watch.includes(ca)?watch.filter(x=>x!==ca):[...watch,ca];
+    localStorage.setItem("toot-watch",JSON.stringify(watch));st.classList.toggle("on")};
+   const buy=row.querySelector(".buy");if(buy)buy.before(st)})}
+  new MutationObserver(()=>setTimeout(stars,30)).observe(dl,{childList:true});setTimeout(stars,600)}
+})();
