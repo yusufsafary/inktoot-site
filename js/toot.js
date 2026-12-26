@@ -118,9 +118,9 @@ if(stage&&matchMedia("(pointer:fine)").matches){stage.addEventListener("pointerm
  function nextUtc(h){const n=new Date(),t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),h,0,0);return t>n.getTime()?t:t+864e5}
  function cd(ms){const s=Math.max(0,Math.floor(ms/1e3));return pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(s%60)}
  function sched(){const cur=document.getElementById("schedCur"),lau=document.getElementById("schedLaunch"),prog=document.getElementById("launchProg");
-  if(cur)cur.textContent="Next window in "+cd(nextUtc(16)-Date.now());
+  if(cur)cur.textContent="in "+cd(nextUtc(16)-Date.now());
   const left=target-Date.now();
-  if(lau)lau.textContent=left>0?"Tonight · in "+cd(left):"Live now";
+  if(lau)lau.textContent=left>0?"in "+cd(left):"Live now";
   if(prog)prog.style.width=(left>0?Math.min(100,Math.max(2,100-left/864e5*100)):100)+"%"}
  sched();setInterval(sched,1000);
  /* dock active */
