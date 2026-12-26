@@ -1,13 +1,9 @@
-# INKTOOT $TOOT
-> Loudest little blob on Ink. Glossy purple ink mascot blowing a golden trumpet. Toot toot, bubbles as evidence.
-- Website: https://toot.ink
-- Chain: Ink
-- Launch venue: Hookit
-- Status: live on Hookit, Ink chain.
-- X: @toootink (https://x.com/toootink)
-- Contract: 0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8
-- Hookit: https://www.hookit.fun/token/0x68DD0479A34124ea4AAC7106b7c0c371BF28D9A8
-- Shape: 1B supply, ETH pair, 4% total fee, creator near 3.6%, 0 dev buy, anti-snipe 98% across 5 seconds, anti-MEV.
-- Narrative: holder arrives, cheeks inflate, trumpet declares toot toot, bubbles testify.
-- Features: Holder Toot panel with local counter and feed; Toot Card personal 1920x1080 PNG generator for X, rendered locally.
-- Pages: /tokenomics /whitepaper /docs /about /terms /privacy /disclaimer
+# TOOT
+Curated launchpad on Ink. Only products TOOT approves.
+Site: https://toot.ink
+Submit: https://toot.ink/submit (free, manual review daily 12:00 UTC)
+Discover: https://toot.ink/discover (live Hookit feed)
+Launch fee on approval: 0.001 ETH flat. Launch venue: Hookit on Ink.
+Categories: AI Agent, Privacy, DeFi, NFT, Game, Meme.
+New TOOT token: soon, no contract published yet.
+X: @toootink
