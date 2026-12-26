@@ -8,7 +8,7 @@ setInterval(()=>{const s=Math.max(0,(target-Date.now())/1000);["railCd","stageCd
 let wallet=localStorage.getItem("toot-wallet")||"";
 const wb=document.getElementById("walletBtn");
 function paintWallet(){if(wb)wb.textContent=wallet?wallet.slice(0,6)+"…"+wallet.slice(-4):"Connect wallet";
- const f=document.getElementById("walletField");if(f&&wallet&&!f.value)f.value=wallet}
+ const f=document.getElementById("walletField");if(f&&wallet&&!f.value)f.value=wallet;const wf=document.getElementById("wlWallet");if(wf&&wallet&&!wf.value)wf.value=wallet}
 paintWallet();
 async function walletBalance(){if(!wallet)return;try{const r=await fetch("https://rpc-gel.inkonchain.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getBalance",params:[wallet,"latest"]})});const d=await r.json();const eth=parseInt(d.result,16)/1e18;if(wb)wb.textContent=wallet.slice(0,6)+"…"+wallet.slice(-4)+" · "+eth.toFixed(4)+" ETH";wb.title="Ink balance "+eth.toFixed(6)+" ETH"}catch(e){}}
 walletBalance();
@@ -21,7 +21,7 @@ if(wb)wb.onclick=async()=>{if(!window.ethereum){alert("No wallet found. Install 
 const esc0=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ago=t=>{const s=(Date.now()-new Date(t))/1e3;return s<3600?Math.max(1,Math.floor(s/60))+"m ago":s<86400?Math.floor(s/3600)+"h ago":Math.floor(s/86400)+"d ago"};
 async function loadState(){try{const r=await fetch(API+"/state");const d=await r.json();if(!d.ok)return;
- ["subCount","fcSubs"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=d.inReview});
+ ["subCount","fcSubs"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=d.inReview});["wlCount","wlCount2"].forEach(id=>{const e=document.getElementById(id);if(e&&d.wlCount!=null)e.textContent=d.wlCount});
  const q=document.getElementById("queueList");if(!q)return;
  const cards=d.queue.slice(0,3).map((p,i)=>`<article class="qcard"><div class="q-top"><div class="tile" style="background:linear-gradient(135deg,#7132f5,#9d6bff)">${esc0(p.name[0]||"?")}</div><div><h3>${esc0(p.name)}${p.ticker?' <span class="qtick">$'+esc0(p.ticker)+'</span>':''}</h3><p>${esc0(p.category)} · Submitted ${ago(p.createdAt)}</p></div><span class="pill">${esc0(p.status.replace("-"," "))}</span></div>
  <div class="q-meta"><div><div class="lab">Submission</div><div class="mono">${esc0(p.id)}</div></div><div class="score"><div class="lab">Launch fee on approval</div><b>0.001 ETH</b></div></div>
@@ -33,31 +33,28 @@ async function loadState(){try{const r=await fetch(API+"/state");const d=await r
  const n=document.getElementById("queueNote");if(n)n.textContent="Queue reads live from TOOT backend · "+d.count+" submissions · "+d.inReview+" in review · Updated "+new Date().toLocaleTimeString();
 }catch(e){const q=document.getElementById("queueList");if(q)q.innerHTML='<p class="empty">Queue backend is resting. Submit still works below.</p>'}}
 loadState();setInterval(loadState,60000);
-/* curated picks: real Ink products, reviewed manually */
-const CATS=["All","AI Agent","Privacy","DeFi","NFT","Game","Meme"];
-const PICKS=[
- {n:"SYNTHLAB",t:"$SYNTH",c:"AI Agent",d:"Listening room for synthesized sound, live on Hookit.",ca:"0x7dFa8Ea6D93B1012E2Bae4DF512ebD84FfD71108",st:"Live now",live:1,bg:"linear-gradient(135deg,#7132f5,#9d6bff)",url:"https://synthlab.fun"},
- {n:"CINENOTE",t:"$CINE",c:"NFT",d:"Ink cinema with Foil Seats, checker and curated film culture.",ca:"0x337b9A28Da4a1c338B807D59A50e30B73D370B38",st:"Live now",live:1,bg:"linear-gradient(135deg,#2b2140,#574b7a)",url:"https://www.cinenote.de"},
- {n:"AgentCity",t:"$CITY",c:"Game",d:"Living holder city on Ink, residence and discovery for agents.",ca:"0x6e5432c0277334265Ff020047383eFe01c32b1c8",st:"Live now",live:1,bg:"linear-gradient(135deg,#0da678,#2ee6a8)",url:"https://agentcity.uk"},
- {n:"Liberate",t:"Soon",c:"NFT",d:"Artist plus engineer living artworks, provenance from first sketch.",st:"In review",bg:"linear-gradient(135deg,#c99a2e,#e7bd55)",url:"https://liberatestudio.dev"},
- {n:"Aurelis",t:"Soon",c:"AI Agent",d:"Cultural concierge for Ink, sourced itineraries and scouts.",st:"In review",bg:"linear-gradient(135deg,#e0559a,#f28bbd)",url:"https://aurelis.center"},
- {n:"BLACKSITE",t:"$SITE",c:"Privacy",d:"Private intelligence agent reading Ink before you trade.",st:"In review",bg:"linear-gradient(135deg,#14101d,#3a2470)",url:"https://blacksite.bond"},
-];
-const cats=document.getElementById("cats"),list=document.getElementById("list");
-if(cats&&list){CATS.forEach((c,i)=>{const b=document.createElement("button");b.className="cat"+(i?"":" on");b.textContent=c;
- b.onclick=()=>{cats.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));b.classList.add("on");renderPicks(c)};cats.appendChild(b)});
- function renderPicks(c){list.innerHTML=PICKS.filter(p=>c==="All"||p.c===c).map(p=>`
- <a class="pick" href="${p.url}" target="_blank" rel="noopener"><div class="tile" style="background:${p.bg}">${p.n[0]}</div>
- <div><h3>${p.n} <span class="stamp-inline">TOOT APPROVED</span></h3><p>${p.t} · ${p.c} · ${p.d}</p></div>
- <div class="pick-live" data-ca="${p.ca||""}">${p.live?"Loading live data…":"Awaiting launch"}</div>
- <span class="status ${p.live?"live":""}">${p.st}</span><span class="arrow">→</span></a>`).join("")
- ||'<p class="empty">No picks in this category yet. Yours could be first.</p>'}
- renderPicks("All");
- fetch(FEED).then(r=>r.json()).then(d=>{const lc=document.getElementById("liveCount");if(lc)lc.textContent=(d.count||d.pools.length).toLocaleString();
-  const byCa={};(d.pools||[]).forEach(p=>byCa[p.contractAddress.toLowerCase()]=p);
-  document.querySelectorAll(".pick-live[data-ca]").forEach(el=>{const p=byCa[el.dataset.ca.toLowerCase()];if(!p){el.textContent="Live on Hookit";return}
-   const m=v=>v>=1e6?"$"+(v/1e6).toFixed(2)+"M":v>=1e3?"$"+(v/1e3).toFixed(1)+"K":"$"+Math.round(v||0);
-   el.innerHTML="<b>"+m(p.marketCap)+"</b><span>MCap · Vol "+m(p.volume24h)+" · "+(p.trades24h||0)+" trades</span>"})}).catch(()=>{})}
+/* whitelist: submit wallet, count + status from backend */
+async function loadWl(){try{const r=await fetch(API+"/wl/state");const d=await r.json();if(!d.ok)return;
+ ["wlCount","wlCount2"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=d.wlCount})}catch(e){}}
+loadWl();setInterval(loadWl,60000);
+fetch(FEED).then(r=>r.json()).then(d=>{const lc=document.getElementById("liveCount");if(lc)lc.textContent=(d.count||(d.pools||[]).length).toLocaleString()}).catch(()=>{});
+const wlForm=document.getElementById("wlForm");
+if(wlForm){const saved=localStorage.getItem("toot-wl");const msg=document.getElementById("wlMsg"),btn=document.getElementById("wlBtn"),inp=document.getElementById("wlWallet");
+ if(saved&&inp&&!inp.value)inp.value=saved;
+ async function wlStatus(w){try{const r=await fetch(API+"/wl/status?wallet="+encodeURIComponent(w));const d=await r.json();
+  if(d.ok&&d.joined){msg.innerHTML="Spot <b>#"+d.spot+"</b> saved · "+d.wlCount+" WL wallets · Status: joined ✓";btn.textContent="On whitelist ✓"}
+  else if(d.ok){msg.textContent=d.wlCount+" WL wallets so far. Join to save a spot."}}catch(e){}}
+ if(saved)wlStatus(saved);
+ wlForm.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(wlForm).entries());
+  const w=String(data.wallet||"").trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(w)){msg.textContent="Wallet must be a valid 0x address.";inp.focus();return}
+  btn.disabled=true;btn.textContent="Saving spot…";
+  try{const r=await fetch(API+"/wl",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({wallet:w,x:data.x||""})});
+   const d=await r.json();
+   if(d.ok){localStorage.setItem("toot-wl",d.wallet);wallet=d.wallet;localStorage.setItem("toot-wallet",wallet);paintWallet();
+    btn.textContent="On whitelist ✓";msg.innerHTML=(d.already?"Already joined. ":"Spot saved. ")+"Spot <b>#"+d.spot+"</b> · "+d.wlCount+" WL wallets · Status: joined ✓";loadWl()}
+   else{btn.disabled=false;btn.textContent="Join whitelist →";msg.textContent=d.error||"WL failed. Check wallet and retry."}
+  }catch(err){btn.disabled=false;btn.textContent="Join whitelist →";msg.textContent="Network hiccup. Retry in a moment."}}}
 /* discover live feed */
 const dlist=document.getElementById("dlist");
 if(dlist){let pools=[],tab="Trending",q="";
@@ -82,8 +79,8 @@ if(dlist){let pools=[],tab="Trending",q="";
    <button class="copyca" data-ca="${p.contractAddress}" title="Copy contract">CA</button><a class="buy" href="https://www.hookit.fun/token/${p.contractAddress}" target="_blank" rel="noopener">Buy</a><span class="arrow">→</span></div>`}).join("")
    ||'<p class="empty">No launches match. Try another search.</p>'}
  async function loadD(){try{const r=await fetch(FEED);const d=await r.json();pools=d.pools||[];renderD();
-   const n=document.getElementById("dnote");if(n)n.textContent=pools.length.toLocaleString()+" live Ink launches · Updated "+new Date().toLocaleTimeString()+" · Raw market data, curated picks carry a TOOT stamp.";
-  }catch(e){dlist.innerHTML='<p class="empty">Live feed is resting. Curated picks above still work.</p>'}}
+   const n=document.getElementById("dnote");if(n)n.textContent=pools.length.toLocaleString()+" live Ink launches · Updated "+new Date().toLocaleTimeString()+" · Raw market data, curated launches carry a TOOT stamp.";
+  }catch(e){dlist.innerHTML='<p class="empty">Live feed is resting. Whitelist and queue above still work.</p>'}}
  dlist.addEventListener("click",e=>{const b=e.target.closest(".copyca");if(b){navigator.clipboard.writeText(b.dataset.ca);b.textContent="Copied";setTimeout(()=>b.textContent="CA",1200)}});
  loadD();setInterval(loadD,30000)}
 /* submit form */
@@ -109,5 +106,8 @@ if(stage&&toot)toot.addEventListener("click",()=>{
 
 /* v2 reveal + stage tilt */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll("section,.steps,.qcard,.doc,.formcard,.submit-side").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+const rvEls=[...document.querySelectorAll("section,.steps,.qcard,.doc,.formcard,.submit-side")];
+rvEls.forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+function rvCheck(){rvEls.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.94)el.classList.add("in")})}
+addEventListener("scroll",rvCheck,{passive:true});addEventListener("load",rvCheck);setTimeout(rvCheck,350);rvCheck();
 if(stage&&matchMedia("(pointer:fine)").matches){stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.transform=`perspective(1100px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});stage.addEventListener("pointerleave",()=>stage.style.transform="")}
